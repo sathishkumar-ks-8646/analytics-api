@@ -302,7 +302,7 @@ Code samples in cURL, C#, Go, Java, PHP, Python, Node.js, Ruby, Deluge (Zoho scr
 | **Unknown columns are skipped, not rejected** | Same behaviour as Add Row — inspect `invalidColumns`. |
 | **Values are strings in both directions** | Send `"Sales": "2000"` and expect `"2000"` back. |
 | **Concurrency guard** | If another row-write request is still being processed for the same table, the call fails with `8062`. Retry after a short delay. |
-| **Dependency chain** | [Get View List](../../views-management/view-operations/get-views.md) → `<view-id>` → [Get Columns](../../data-modeling-and-schema/columns/overview.md) (for `criteria` and `columns` names) → Update Row. |
+| **Dependency chain** | [Get View List](../../views-management/view-operations/get-views.md) → `<view-id>` → [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md) (for `criteria` and `columns` names) → Update Row. |
 
 # Error Codes
 
@@ -317,11 +317,11 @@ Every failure returns HTTP 4xx/5xx with the JSON error envelope; `data.errorCode
 | [7164](../../../foundations/error-codes.md#error-7164) | 400 | `SYSTEM_TABLE_DATA_MOD` — System table data cannot be modified. | Target a user-created table instead. |
 | [7165](../../../foundations/error-codes.md#error-7165) | 400 | `SNAPSHOT_TABLE_DATAMOD` — Snapshot table data cannot be modified. | Target a non-snapshot table. |
 | [7301](../../../foundations/error-codes.md#error-7301) | 403 | `SECURITY_NOT_PERMITTED` — The user cannot update rows in this view, or lacks Add Row permission when `addIfNotExist` fires. | Ensure the user has Update Row permission — and Add Row permission too if `addIfNotExist` is used. |
-| [7330](../../../foundations/error-codes.md#error-7330) | 400 | `UNKNOWN_COLUMN_IN_FILTERCRITERIA` — A column referenced in `criteria` does not exist in the table. | Verify the column names in `criteria` via [Get Columns](../../data-modeling-and-schema/columns/overview.md). |
+| [7330](../../../foundations/error-codes.md#error-7330) | 400 | `UNKNOWN_COLUMN_IN_FILTERCRITERIA` — A column referenced in `criteria` does not exist in the table. | Verify the column names in `criteria` via [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md). |
 | [7405](../../../foundations/error-codes.md#error-7405) | 400 | `DML_NOT_ALLOWED` — Row modification is not allowed for this table. | Use a table that permits DML. |
 | [7512](../../../foundations/error-codes.md#error-7512) | 400 | `INVALID_DATE_FORMAT` — A pattern in `dateFormat` / `columnDateFormat` could not be parsed. | Supply a valid date pattern. |
 | [7515](../../../foundations/error-codes.md#error-7515) | 400 | `UNKNOWN_LOOKUP_VALUE` — A value for a lookup column does not exist in the parent table. | Send an existing lookup value. |
-| [8016](../../../foundations/error-codes.md#error-8016) | 400 | `API_NO_COLUMN_PRESENT` — None of the supplied column names matched a column in the table. | Check the names via [Get Columns](../../data-modeling-and-schema/columns/overview.md). |
+| [8016](../../../foundations/error-codes.md#error-8016) | 400 | `API_NO_COLUMN_PRESENT` — None of the supplied column names matched a column in the table. | Check the names via [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md). |
 | [8062](../../../foundations/error-codes.md#error-8062) | 400 | `ADD_ROW_REQUEST_STILL_IN_PROGRESS` — Another row-write request for this table is still being processed. | Retry after the in-flight request completes. |
 | [8130](../../../foundations/error-codes.md#error-8130) | 400 | `INVALID_UPDATE_CRITERIA_CONFIGURATION` — Both `criteria` and `updateAllRows` were sent, or neither was. | Send exactly one of the two. |
 | [8504](../../../foundations/error-codes.md#error-8504) | 400 | `LESS_THAN_MIN_OCCURANCE` — `CONFIG` was not sent, or `columns` is missing. | Send a CONFIG object containing `columns`. |

@@ -324,7 +324,7 @@ All four import APIs draw on the same parsing and formatting options. They are l
 - **Validation is split across two phases.** Structural errors (`importType`, `matchingColumns`, permissions) fail synchronously; data errors surface later as `jobCode` `1003`. A 200 here proves only that the *configuration* was acceptable.
 - **`UPDATEADD` matches on values.** `matchingColumns` names the columns whose values form the key; there is no row ID involved.
 - **Existing columns keep their types.** `columnDataTypes` only influences columns the import adds.
-- **Dependency chain:** [Get View List](../../views-management/view-operations/get-views.md) → [Get Columns](../../data-modeling-and-schema/columns/overview.md) → Create Import Job → `jobId` → [Get Import Job Details](get-import-job-details.md).
+- **Dependency chain:** [Get View List](../../views-management/view-operations/get-views.md) → [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md) → Create Import Job → `jobId` → [Get Import Job Details](get-import-job-details.md).
 
 ## Batch Import Data into New Table
 
@@ -342,7 +342,7 @@ All four import APIs draw on the same parsing and formatting options. They are l
 - **The permission check happens on the first batch**, against the `importType` declared there.
 - **Configuration is read once**, exactly as in the new-table variant.
 - **The job must be closed.** An abandoned job holds a concurrent-job slot and, for `TRUNCATEADD`, never applies any of the uploaded data.
-- **Dependency chain:** [Get View List](../../views-management/view-operations/get-views.md) → [Get Columns](../../data-modeling-and-schema/columns/overview.md) → first batch → follow-up batches → final batch → [Get Import Job Details](get-import-job-details.md).
+- **Dependency chain:** [Get View List](../../views-management/view-operations/get-views.md) → [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md) → first batch → follow-up batches → final batch → [Get Import Job Details](get-import-job-details.md).
 
 ## Get Import Job Details
 

@@ -364,7 +364,7 @@ Code samples in cURL, C#, Go, Java, PHP, Python, Node.js, Ruby, Deluge (Zoho scr
 | **Existing columns keep their types** | `columnDataTypes` entries naming an existing column are discarded. |
 | **Validation is split across two phases** | Structural problems (bad `importType`, unknown `matchingColumns`, missing permission) fail synchronously at job creation; data problems (unparseable values, type mismatches) surface later as `jobCode` `1003`. |
 | **`callbackUrl` forces asynchronous handling** | As in [Create Import Job for a New Table (Asynchronous)](create-import-job-new-table.md). |
-| **Dependency chain** | [Get View List](../../views-management/view-operations/get-views.md) → `<view-id>` → [Get Columns](../../data-modeling-and-schema/columns/overview.md) (to pick `matchingColumns`) → Create Import Job → `data.jobId` → [Get Import Job Details](get-import-job-details.md). |
+| **Dependency chain** | [Get View List](../../views-management/view-operations/get-views.md) → `<view-id>` → [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md) (to pick `matchingColumns`) → Create Import Job → `data.jobId` → [Get Import Job Details](get-import-job-details.md). |
 
 # Error Codes
 
@@ -375,7 +375,7 @@ Every failure returns HTTP 4xx/5xx with the JSON error envelope; `data.errorCode
 | [7005](../../../foundations/error-codes.md#error-7005) | 500 | Unexpected error on the Zoho Analytics server while processing an otherwise valid request. Not caused by the request payload. | Retry after a short interval. If the error persists, contact Zoho Analytics support quoting the error code and the time of the request. |
 | [7092](../../../foundations/error-codes.md#error-7092) | 400 | `DDL_LOCK_SINCE_IMPORT_IN_PROGRESS` — Another import is holding a DDL lock on this table. | Retry once it has finished. |
 | [7104](../../../foundations/error-codes.md#error-7104) | 404 | `META_OBJECT_NOT_PRESENT` — The view does not exist. | Verify `<view-id>`. |
-| [7107](../../../foundations/error-codes.md#error-7107) | 400 | `META_OBJECT_NOT_PRESENT` — A column named in `matchingColumns` is not present in the table. | Verify the names via [Get Columns](../../data-modeling-and-schema/columns/overview.md). |
+| [7107](../../../foundations/error-codes.md#error-7107) | 400 | `META_OBJECT_NOT_PRESENT` — A column named in `matchingColumns` is not present in the table. | Verify the names via [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md). |
 | [7164](../../../foundations/error-codes.md#error-7164) | 400 | `SYSTEM_TABLE_DATA_MOD` — System table data cannot be modified. | Target a user-created table. |
 | [7165](../../../foundations/error-codes.md#error-7165) | 400 | `SNAPSHOT_TABLE_DATAMOD` — Snapshot table data cannot be modified. | Target a non-snapshot table. |
 | [7203](../../../foundations/error-codes.md#error-7203) | 400 | `IMPORT_FILE_EMPTY` — No file was uploaded, or it is empty. | Attach a non-empty `FILE` part. |

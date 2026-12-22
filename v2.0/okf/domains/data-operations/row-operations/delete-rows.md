@@ -236,7 +236,7 @@ Code samples in cURL, C#, Go, Java, PHP, Python, Node.js, Ruby, Deluge (Zoho scr
 | **Shared users are silently constrained** | Their share filter criteria is ANDed with the supplied `criteria`, so a shared user calling `deleteAllRows: true` deletes only the rows within their own filtered slice. |
 | **No stream-table restriction** | Unlike Add Row and Update Row, delete does not run the stream-table check, so `101021` does not apply here. |
 | **Concurrency guard** | If another row-write request is still being processed for the same table, the call fails with `8062`. |
-| **Dependency chain** | [Get View List](../../views-management/view-operations/get-views.md) → `<view-id>` → [Get Columns](../../data-modeling-and-schema/columns/overview.md) (for `criteria` names) → Delete Row. |
+| **Dependency chain** | [Get View List](../../views-management/view-operations/get-views.md) → `<view-id>` → [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md) (for `criteria` names) → Delete Row. |
 
 # Error Codes
 
@@ -251,7 +251,7 @@ Every failure returns HTTP 4xx/5xx with the JSON error envelope; `data.errorCode
 | [7164](../../../foundations/error-codes.md#error-7164) | 400 | `SYSTEM_TABLE_DATA_MOD` — System table data cannot be modified. | Target a user-created table instead. |
 | [7165](../../../foundations/error-codes.md#error-7165) | 400 | `SNAPSHOT_TABLE_DATAMOD` — Snapshot table data cannot be modified. | Target a non-snapshot table. |
 | [7301](../../../foundations/error-codes.md#error-7301) | 403 | `SECURITY_NOT_PERMITTED` — The user cannot delete rows from this view. | Ensure the user is an Account Admin, Organization Admin, Workspace Admin, View Owner, or has **Delete All Rows** permission on the view. |
-| [7330](../../../foundations/error-codes.md#error-7330) | 400 | `UNKNOWN_COLUMN_IN_FILTERCRITERIA` — A column referenced in `criteria` does not exist in the table. | Verify the column names in `criteria` via [Get Columns](../../data-modeling-and-schema/columns/overview.md). |
+| [7330](../../../foundations/error-codes.md#error-7330) | 400 | `UNKNOWN_COLUMN_IN_FILTERCRITERIA` — A column referenced in `criteria` does not exist in the table. | Verify the column names in `criteria` via [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md). |
 | [7405](../../../foundations/error-codes.md#error-7405) | 400 | `DML_NOT_ALLOWED` — Row modification is not allowed for this table. | Use a table that permits DML. |
 | [8062](../../../foundations/error-codes.md#error-8062) | 400 | `ADD_ROW_REQUEST_STILL_IN_PROGRESS` — Another row-write request for this table is still being processed. | Retry after the in-flight request completes. |
 | [8131](../../../foundations/error-codes.md#error-8131) | 400 | `INVALID_DELETE_CRITERIA_CONFIGURATION` — Both `criteria` and `deleteAllRows` were sent, or neither was. | Send exactly one of the two. |

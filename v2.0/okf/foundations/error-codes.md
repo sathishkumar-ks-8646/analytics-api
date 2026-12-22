@@ -1106,8 +1106,8 @@ Raised by:
 | [Add Lookup](../domains/data-modeling-and-schema/lookups-and-relationships/add-lookup.md), [Remove Lookup](../domains/data-modeling-and-schema/lookups-and-relationships/remove-lookup.md) | The specified child column (`<column-id>`) does not exist in the child table. | Verify `<column-id>` using Get Table Metadata. |
 | [Delete Custom Formula](../domains/data-modeling-and-schema/formula-columns/delete-formula-column.md) | The specified column ID does not exist in the view. | Verify `<formula-id>` using Get Custom Formulas. |
 | [Delete Aggregate Formula](../domains/data-modeling-and-schema/aggregate-formulas/delete-aggregate-formula.md) | The specified formula ID does not exist as a column on this view. | Verify `<formula-id>` using Get Aggregate Formula. |
-| [Create Import Job for an Existing Table (Asynchronous)](../domains/data-operations/async-data-import/create-import-job-existing-table.md), [Import Data into an Existing Table (Synchronous)](../domains/data-operations/sync-data-import/import-data-existing-table.md) | `META_OBJECT_NOT_PRESENT` — A column named in `matchingColumns` is not present in the table. | Verify the names via [Get Columns](../domains/data-modeling-and-schema/columns/overview.md). |
-| [Batch Import Data into Existing Table](../domains/data-operations/async-data-import/batch-import-existing-table.md) | `META_OBJECT_NOT_PRESENT` — A column named in `matchingColumns` is not present. | Verify the names via [Get Columns](../domains/data-modeling-and-schema/columns/overview.md). |
+| [Create Import Job for an Existing Table (Asynchronous)](../domains/data-operations/async-data-import/create-import-job-existing-table.md), [Import Data into an Existing Table (Synchronous)](../domains/data-operations/sync-data-import/import-data-existing-table.md) | `META_OBJECT_NOT_PRESENT` — A column named in `matchingColumns` is not present in the table. | Verify the names via [Get Table Metadata](../domains/data-modeling-and-schema/table-and-schema/get-table-metadata.md). |
+| [Batch Import Data into Existing Table](../domains/data-operations/async-data-import/batch-import-existing-table.md) | `META_OBJECT_NOT_PRESENT` — A column named in `matchingColumns` is not present. | Verify the names via [Get Table Metadata](../domains/data-modeling-and-schema/table-and-schema/get-table-metadata.md). |
 | [Auto Analyse Column](../domains/views-management/auto-analysis/auto-analyse-column.md) | Column not found in the specified table. | Verify `<column-id>` belongs to the table identified by `<view-id>`. |
 
 ## Error 7111
@@ -2073,15 +2073,15 @@ Raised by:
 | Summary constant | `UNKNOWN_COLUMN_IN_FILTERCRITERIA` |
 | HTTP status | 400 (typical) |
 | Meaning | UNKNOWNCOLUMNINFILTERCRITERIA — A column named in criteria does not exist in the view. |
-| Resolution | Check the name against Get Columns. |
+| Resolution | Check the name against Get Table Metadata. |
 | Retryable | No, fix the request first |
 
 Raised by:
 
 | Operation(s) | Reason | Solution |
 |---|---|---|
-| [Create Export Job using View ID (Asynchronous)](../domains/data-operations/async-data-export/create-export-job-view-id.md), [Export Data from a View](../domains/data-operations/sync-data-export/export-data-view.md) | `UNKNOWN_COLUMN_IN_FILTERCRITERIA` — A column named in `criteria` does not exist in the view. | Check the name against [Get Columns](../domains/data-modeling-and-schema/columns/overview.md). |
-| [Delete Row](../domains/data-operations/row-operations/delete-rows.md), [Update Row](../domains/data-operations/row-operations/update-rows.md) | `UNKNOWN_COLUMN_IN_FILTERCRITERIA` — A column referenced in `criteria` does not exist in the table. | Verify the column names in `criteria` via [Get Columns](../domains/data-modeling-and-schema/columns/overview.md). |
+| [Create Export Job using View ID (Asynchronous)](../domains/data-operations/async-data-export/create-export-job-view-id.md), [Export Data from a View](../domains/data-operations/sync-data-export/export-data-view.md) | `UNKNOWN_COLUMN_IN_FILTERCRITERIA` — A column named in `criteria` does not exist in the view. | Check the name against [Get Table Metadata](../domains/data-modeling-and-schema/table-and-schema/get-table-metadata.md). |
+| [Delete Row](../domains/data-operations/row-operations/delete-rows.md), [Update Row](../domains/data-operations/row-operations/update-rows.md) | `UNKNOWN_COLUMN_IN_FILTERCRITERIA` — A column referenced in `criteria` does not exist in the table. | Verify the column names in `criteria` via [Get Table Metadata](../domains/data-modeling-and-schema/table-and-schema/get-table-metadata.md). |
 
 ## Error 7331
 
@@ -4350,14 +4350,14 @@ Raised by:
 | Summary constant | `API_EXPORT_COLUMN_NOT_PRESENT` |
 | HTTP status | 400 (observed in sample responses) |
 | Meaning | APIEXPORTCOLUMNNOTPRESENT — A name in selectedColumns does not match any column in the view. |
-| Resolution | Check the display names with Get Columns. |
+| Resolution | Check the display names with Get Table Metadata. |
 | Retryable | No, fix the request first |
 
 Raised by:
 
 | Operation(s) | Reason | Solution |
 |---|---|---|
-| [Create Export Job using View ID (Asynchronous)](../domains/data-operations/async-data-export/create-export-job-view-id.md), [Export Data from a View](../domains/data-operations/sync-data-export/export-data-view.md) | `API_EXPORT_COLUMN_NOT_PRESENT` — A name in `selectedColumns` does not match any column in the view. | Check the display names with [Get Columns](../domains/data-modeling-and-schema/columns/overview.md). |
+| [Create Export Job using View ID (Asynchronous)](../domains/data-operations/async-data-export/create-export-job-view-id.md), [Export Data from a View](../domains/data-operations/sync-data-export/export-data-view.md) | `API_EXPORT_COLUMN_NOT_PRESENT` — A name in `selectedColumns` does not match any column in the view. | Check the display names with [Get Table Metadata](../domains/data-modeling-and-schema/table-and-schema/get-table-metadata.md). |
 | [Create Export Job using SQL Query (Asynchronous)](../domains/data-operations/async-data-export/create-export-job-sql-query.md) | `API_EXPORT_COLUMN_NOT_PRESENT` — A name in `selectedColumns` is not in the result set. | Match the names to the columns the statement projects. |
 
 ## Error 8016
@@ -4368,14 +4368,14 @@ Raised by:
 | Summary constant | `API_NO_COLUMN_PRESENT` |
 | HTTP status | 400 (typical) |
 | Meaning | APINOCOLUMNPRESENT — None of the supplied column names matched a column in the table. |
-| Resolution | Check the names via Get Columns. |
+| Resolution | Check the names via Get Table Metadata. |
 | Retryable | No, fix the request first |
 
 Raised by:
 
 | Operation(s) | Reason | Solution |
 |---|---|---|
-| [Add Row](../domains/data-operations/row-operations/add-row.md), [Update Row](../domains/data-operations/row-operations/update-rows.md) | `API_NO_COLUMN_PRESENT` — None of the supplied column names matched a column in the table. | Check the names via [Get Columns](../domains/data-modeling-and-schema/columns/overview.md). |
+| [Add Row](../domains/data-operations/row-operations/add-row.md), [Update Row](../domains/data-operations/row-operations/update-rows.md) | `API_NO_COLUMN_PRESENT` — None of the supplied column names matched a column in the table. | Check the names via [Get Table Metadata](../domains/data-modeling-and-schema/table-and-schema/get-table-metadata.md). |
 
 ## Error 8017
 
@@ -5699,16 +5699,16 @@ Raised by:
 | Summary constant | `COLUMN_NOT_PRESENT_IN_TABLE` |
 | HTTP status | 400 (typical) |
 | Meaning | COLUMNNOTPRESENTINTABLE — A column in vudColumns / drillColumns (or in criteria) does not exist in the given table. |
-| Resolution | Verify column names via Get Columns. |
+| Resolution | Verify column names via Get Table Metadata. |
 | Retryable | No, fix the request first |
 
 Raised by:
 
 | Operation(s) | Reason | Solution |
 |---|---|---|
-| [Create Private URL](../domains/share-and-publish/publish/create-private-url.md), [Make View Public](../domains/share-and-publish/publish/make-views-public.md) | `COLUMN_NOT_PRESENT_IN_TABLE` — A column in `vudColumns` / `drillColumns` (or in `criteria`) does not exist in the given table. | Verify column names via [Get Columns](../domains/data-modeling-and-schema/columns/overview.md). |
-| [Update Publish Configurations](../domains/share-and-publish/publish/update-publish-configurations.md) | `COLUMN_NOT_PRESENT_IN_TABLE` — A column referenced in `URLCriteria` does not exist. | Verify column names via [Get Columns](../domains/data-modeling-and-schema/columns/overview.md). |
-| [Get Embed URL](../domains/share-and-publish/embed-url/get-embed-url.md) | `COLUMN_NOT_PRESENT_IN_TABLE` — A column in a `vudColumns`/`drillColumns` array (or in `criteria`) does not exist in the given table. | Verify column names via [Get Columns](../domains/data-modeling-and-schema/columns/overview.md). |
+| [Create Private URL](../domains/share-and-publish/publish/create-private-url.md), [Make View Public](../domains/share-and-publish/publish/make-views-public.md) | `COLUMN_NOT_PRESENT_IN_TABLE` — A column in `vudColumns` / `drillColumns` (or in `criteria`) does not exist in the given table. | Verify column names via [Get Table Metadata](../domains/data-modeling-and-schema/table-and-schema/get-table-metadata.md). |
+| [Update Publish Configurations](../domains/share-and-publish/publish/update-publish-configurations.md) | `COLUMN_NOT_PRESENT_IN_TABLE` — A column referenced in `URLCriteria` does not exist. | Verify column names via [Get Table Metadata](../domains/data-modeling-and-schema/table-and-schema/get-table-metadata.md). |
+| [Get Embed URL](../domains/share-and-publish/embed-url/get-embed-url.md) | `COLUMN_NOT_PRESENT_IN_TABLE` — A column in a `vudColumns`/`drillColumns` array (or in `criteria`) does not exist in the given table. | Verify column names via [Get Table Metadata](../domains/data-modeling-and-schema/table-and-schema/get-table-metadata.md). |
 
 ## Error 8162
 

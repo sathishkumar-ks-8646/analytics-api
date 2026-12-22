@@ -430,7 +430,7 @@ Code samples in cURL, C#, Go, Java, PHP, Python, Node.js, Ruby, Deluge (Zoho scr
 | **The table is DDL-locked during the import** | Concurrent structural changes are blocked while the load runs, and a load attempted while another import holds the lock fails with `7092`. |
 | **Snapshot and system tables are rejected** | `7165` and `7164` respectively — see [Table Preconditions](overview.md#table-preconditions-existing-table-import). |
 | **No `criteria`** | Which rows are affected is decided by `importType` and `matchingColumns`, not by a filter expression. |
-| **Dependency chain** | [Import Data into a New Table (Synchronous)](import-data-new-table.md) or [Get View List](../../views-management/view-operations/get-views.md) → `<view-id>` → [Get Columns](../../data-modeling-and-schema/columns/overview.md) (to pick `matchingColumns`) → Import Data into an Existing Table (Synchronous). |
+| **Dependency chain** | [Import Data into a New Table (Synchronous)](import-data-new-table.md) or [Get View List](../../views-management/view-operations/get-views.md) → `<view-id>` → [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md) (to pick `matchingColumns`) → Import Data into an Existing Table (Synchronous). |
 
 # Error Codes
 
@@ -441,7 +441,7 @@ Every failure returns HTTP 4xx/5xx with the JSON error envelope; `data.errorCode
 | [7005](../../../foundations/error-codes.md#error-7005) | 500 | Unexpected error on the Zoho Analytics server while processing an otherwise valid request. Not caused by the request payload. | Retry after a short interval. If the error persists, contact Zoho Analytics support quoting the error code and the time of the request. |
 | [7092](../../../foundations/error-codes.md#error-7092) | 400 | `DDL_LOCK_SINCE_IMPORT_IN_PROGRESS` — Another import is holding a DDL lock on this table. | Retry once it has finished. |
 | [7104](../../../foundations/error-codes.md#error-7104) | 404 | `META_OBJECT_NOT_PRESENT` — The view does not exist. | Verify `<view-id>`. |
-| [7107](../../../foundations/error-codes.md#error-7107) | 400 | `META_OBJECT_NOT_PRESENT` — A column named in `matchingColumns` is not present in the table. | Verify the names via [Get Columns](../../data-modeling-and-schema/columns/overview.md). |
+| [7107](../../../foundations/error-codes.md#error-7107) | 400 | `META_OBJECT_NOT_PRESENT` — A column named in `matchingColumns` is not present in the table. | Verify the names via [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md). |
 | [7164](../../../foundations/error-codes.md#error-7164) | 400 | `SYSTEM_TABLE_DATA_MOD` — System table data cannot be modified. | Target a user-created table instead. |
 | [7165](../../../foundations/error-codes.md#error-7165) | 400 | `SNAPSHOT_TABLE_DATAMOD` — Snapshot table data cannot be modified. | Target a non-snapshot table. |
 | [7208](../../../foundations/error-codes.md#error-7208) | 400 | `IMPORT_FILE_NUMBER_OF_FIELDS_EXCEEDS_SIZE` — A row contains more fields than expected. | Correct the source data or the `delimiter`. |

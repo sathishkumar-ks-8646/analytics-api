@@ -79,8 +79,8 @@ This API is a **terminal consumer**: it produces a file and changes nothing. Eve
  [Get View List]  ─────────────────►  <view-id>
         │                                  │
         │                                  ▼
- [Get Columns] ──► column display names ──►  1. Export Data from a View
-        │              (selectedColumns)     (GET .../views/<view-id>/data)
+ [Get Table Metadata] ──► display names ──►  1. Export Data from a View
+        │                (selectedColumns)   (GET .../views/<view-id>/data)
         │                                  │
         │                                  ├──► CSV / JSON / XML / XLS
         │                                  ├──► PDF / HTML
@@ -92,9 +92,9 @@ This API is a **terminal consumer**: it produces a file and changes nothing. Eve
 | Relationship | Detail |
 |--------------|--------|
 | **`<view-id>` comes from elsewhere** | This API never returns a view ID; it consumes one. Get it from [Get View List](../../views-management/view-operations/get-views.md), or from the response of [Import Data into a New Table (Synchronous)](../sync-data-import/import-data-new-table.md), or from [Create Query Table](../../data-modeling-and-schema/query-tables/create-query-table.md). |
-| **`selectedColumns` takes column *display names*, not IDs** | Fetch them with [Get Columns](../../data-modeling-and-schema/columns/overview.md). A name that does not match any column in the view fails with `8015` — the whole export fails, nothing partial is returned. |
+| **`selectedColumns` takes column *display names*, not IDs** | Fetch them with [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md). A name that does not match any column in the view fails with `8015` — the whole export fails, nothing partial is returned. |
 | **Export permission is granted by the sharing APIs** | The `export` share permission set by [Share Views](../../share-and-publish/sharing/share-views.md) is exactly the permission this API checks. See [Permission Model](overview.md#permission-model). |
-| **Hidden and personal-data columns are decided at design time** | Whether a column is hidden, or marked as personal data, is set through the column APIs; this export only chooses whether to *include* such columns. See [Get Columns](../../data-modeling-and-schema/columns/overview.md). |
+| **Hidden and personal-data columns are decided at design time** | Whether a column is hidden, or marked as personal data, is set through the [Columns APIs](../../data-modeling-and-schema/columns/overview.md); this export only chooses whether to *include* such columns. Read a column's `isHidden` flag with [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md). |
 | **`criteria` shares its grammar with the Row APIs** | The same filter-expression syntax used by [Update Row](../row-operations/update-rows.md) and [Delete Row](../row-operations/delete-rows.md) applies here — see [`criteria` Syntax](overview.md#criteria-syntax). |
 | **Restricted views must go through the asynchronous export** | Dashboards, Query Tables, live-connect views, and large tables are rejected here with `8133`. They are handled by the bulk export APIs under `/restapi/v2/bulk/...`. |
 | **The same export settings drive Email Schedules** | Page setup, paper size, margins, header/footer slots, and `exportLanguage` carry the same meanings and the same value sets in [Create Email Schedule](../../schedules-and-alerts/email-schedules/create-email-schedule.md). A page layout tuned here can be reused there. |
@@ -119,7 +119,7 @@ This API is a **terminal consumer**: it produces a file and changes nothing. Eve
 **Export only three columns of a table, password protected**
 
 ```
-[Get Columns] → column display names → Export Data from a View
+[Get Table Metadata] → display names → Export Data from a View
                                        CONFIG={"selectedColumns":[...],"password":"..."}
 ```
 
@@ -234,7 +234,7 @@ Notes that matter in practice:
 - **Password protection changes the response content type.** For `csv`, `json`, `xml`, `html`, and `image` the payload becomes a ZIP. This is the most common cause of "the exported file is corrupt" reports.
 - **`showPersonalCols` is a convenience for administrators, not an access control.** For any other caller it is ignored and personal columns are included. Column-level restriction for shared users belongs in [Share Views](../../share-and-publish/sharing/share-views.md).
 - **Page-setup values are shared with Email Schedules.** `paperSize`, `paperStyle`, the four margins, `showTitle`, `showDesc`, `exportLanguage`, and the six header/footer slots use the same value sets as [Create Email Schedule](../../schedules-and-alerts/email-schedules/create-email-schedule.md). A layout proven here can be transplanted there unchanged.
-- **Dependency chain:** [Get View List](../../views-management/view-operations/get-views.md) + [Get Columns](../../data-modeling-and-schema/columns/overview.md) → Export Data from a View → the exported file. Nothing consumes this API's output within the V2 surface; it is the end of the line.
+- **Dependency chain:** [Get View List](../../views-management/view-operations/get-views.md) + [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md) → Export Data from a View → the exported file. Nothing consumes this API's output within the V2 surface; it is the end of the line.
 
 ---
 

@@ -275,7 +275,7 @@ CONFIG={
 | 8074 | `READ_PERM_SHOULD_BE_TRUE_FOR_SHARING` — `permissions.read` was sent as `false`. | Omit `read` or set it to `true`. |
 | 8080 | `INVALID_JSON_CONFIGURATION` — CONFIG is not valid JSON, contains an unsupported key, or violates a type/length/allowed-value constraint (e.g. `publicPermLevel` outside `1`/`2`/`3`). | Send only the documented keys with the documented types. |
 | 8088 | `SECURITY_CONTROLS_FEATURE_DISABLED` — Public sharing has been disabled for this organization/workspace by security controls. | Ask the Organization Admin to re-enable public sharing in Security Controls. |
-| 8154 | `COLUMN_NOT_PRESENT_IN_TABLE` — A column in `vudColumns` / `drillColumns` (or in `criteria`) does not exist in the given table. | Verify column names via [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md). |
+| 8154 | `COLUMN_NOT_PRESENT_IN_TABLE` — A column in `vudColumns` / `drillColumns` (or in `criteria`) does not exist in the given table. | Verify column names via [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata). |
 | 8241 | `SYSTEM_TAG_DATA_WARNING_V2_VALIDATION_CONFIRMATION` — The view carries a restricted DATA_WARNING system tag. | Review the warning, then resend with `"validateSystemTags": false` to confirm. |
 | 8535 | `INVALID_OAUTHTOKEN` — Invalid or expired OAuth token. | Provide a valid token with scope `ZohoAnalytics.embed.create`. |
 | 12052 | `WORKSPACE_NOT_ENABLED_FOR_DOMAIN_ACCESS` — The workspace is not enabled for access through the requested portal domain. | Enable the workspace for that Client Portal domain first. |
@@ -698,7 +698,7 @@ CONFIG={
 | 8074 | `READ_PERM_SHOULD_BE_TRUE_FOR_SHARING` — `permissions.read` was sent as `false`. | Omit `read` or set it to `true`. |
 | 8080 | `INVALID_JSON_CONFIGURATION` — CONFIG is not valid JSON, contains an unsupported key, or violates a constraint (e.g. `password` shorter than 6 characters, malformed `expiryDate`). | Send only the documented keys with the documented types and formats. |
 | 8088 | `SECURITY_CONTROLS_FEATURE_DISABLED` — Private links have been disabled for this organization/workspace by security controls. | Ask the Organization Admin to re-enable private links in Security Controls. |
-| 8154 | `COLUMN_NOT_PRESENT_IN_TABLE` — A column in `vudColumns` / `drillColumns` (or in `criteria`) does not exist in the given table. | Verify column names via [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md). |
+| 8154 | `COLUMN_NOT_PRESENT_IN_TABLE` — A column in `vudColumns` / `drillColumns` (or in `criteria`) does not exist in the given table. | Verify column names via [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata). |
 | 8241 | `SYSTEM_TAG_DATA_WARNING_V2_VALIDATION_CONFIRMATION` — The view carries a restricted DATA_WARNING system tag. | Review the warning, then resend with `"validateSystemTags": false` to confirm. |
 | 8535 | `INVALID_OAUTHTOKEN` — Invalid or expired OAuth token. | Provide a valid token with scope `ZohoAnalytics.embed.update`. |
 | 12052 | `WORKSPACE_NOT_ENABLED_FOR_DOMAIN_ACCESS` — The workspace is not enabled for access through the requested portal domain. | Enable the workspace for that Client Portal domain first. |
@@ -1183,7 +1183,7 @@ Not applicable — this API never returns a JSON body on success (HTTP 204 No Co
 | 8054 | `INVALID_FILTER_CRITERIA` — `URLCriteria` could not be parsed. | Correct the criteria syntax (e.g. `"Table"."Column"='Value'`). |
 | 8080 | `INVALID_JSON_CONFIGURATION` — CONFIG is not valid JSON, contains an unsupported key, or violates a type constraint (e.g. a non-alphabetic `legendPosition`). | Send only the documented keys with the documented types. |
 | 8152 | `INTERVAL_SHOULD_BE_120_OR_ABOVE` — `autoRefresh` is a positive value below 120 seconds. | Use `-1` to disable auto-refresh, or a value of at least `120`. |
-| 8154 | `COLUMN_NOT_PRESENT_IN_TABLE` — A column referenced in `URLCriteria` does not exist. | Verify column names via [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md). |
+| 8154 | `COLUMN_NOT_PRESENT_IN_TABLE` — A column referenced in `URLCriteria` does not exist. | Verify column names via [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata). |
 | 8241 | `SYSTEM_TAG_DATA_WARNING_V2_VALIDATION_CONFIRMATION` — The view carries a restricted DATA_WARNING system tag. | Review the warning, then resend with `"validateSystemTags": false` to confirm. |
 | 8535 | `INVALID_OAUTHTOKEN` — Invalid or expired OAuth token. | Provide a valid token with scope `ZohoAnalytics.embed.update`. |
 

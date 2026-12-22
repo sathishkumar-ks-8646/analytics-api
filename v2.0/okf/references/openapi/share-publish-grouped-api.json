@@ -1461,7 +1461,7 @@
               {
                 "name": "8154",
                 "description": "COLUMNNOTPRESENTINTABLE — A column in vudColumns / drillColumns (or in criteria) does not exist in the given table.",
-                "resolution": "Verify column names via Get Columns."
+                "resolution": "Verify column names via Get Table Metadata."
               },
               {
                 "name": "8241",
@@ -1832,7 +1832,7 @@
               {
                 "name": "8154",
                 "description": "COLUMNNOTPRESENTINTABLE — A column in vudColumns / drillColumns (or in criteria) does not exist in the given table.",
-                "resolution": "Verify column names via Get Columns."
+                "resolution": "Verify column names via Get Table Metadata."
               },
               {
                 "name": "8241",
@@ -2435,7 +2435,7 @@
               {
                 "name": "8154",
                 "description": "COLUMNNOTPRESENTINTABLE — A column referenced in URLCriteria does not exist.",
-                "resolution": "Verify column names via Get Columns."
+                "resolution": "Verify column names via Get Table Metadata."
               },
               {
                 "name": "8241",
@@ -2651,7 +2651,7 @@
               {
                 "name": "8154",
                 "description": "COLUMNNOTPRESENTINTABLE — A column in a vudColumns/drillColumns array (or in criteria) does not exist in the given table.",
-                "resolution": "Verify column names via Get Columns."
+                "resolution": "Verify column names via Get Table Metadata."
               },
               {
                 "name": "8177",

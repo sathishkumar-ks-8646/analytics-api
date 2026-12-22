@@ -55,7 +55,7 @@ These four are not four independent APIs. They are one pipeline, and the `jobId`
 ```
  [Get View List] ─────► <view-id> ──┐
                                     │
- [Get Columns] ──► column names ────┤
+ [Get Table Metadata] ──► names ────┤
    (selectedColumns)                │
                                     ▼
                     2. Create Export Job using View ID  ──┐
@@ -85,7 +85,7 @@ These four are not four independent APIs. They are one pipeline, and the `jobId`
 | **The two creation APIs differ only in their source** | One takes a saved view via `<view-id>`, the other an ad-hoc `sqlQuery`. Both feed the identical job pipeline, and steps 3 and 4 cannot tell them apart. |
 | **Their CONFIG sets are close but not identical** | `criteria` and `applyDefaultUF` exist only for the view export; `sqlQuery` and `tableCriteriaList` only for the SQL query export. See [Filtering: `criteria` and `tableCriteriaList`](#filtering-criteria-and-tablecriterialist). |
 | **`<view-id>` comes from elsewhere** | Get it from [Get View List](../06%20%C2%B7%20Views%20Management/VIEW_OPERATIONS.md#6-get-view-list), from [Import Data into a New Table (Synchronous)](SYNC_DATA_IMPORT.md#1-import-data-into-a-new-table-synchronous), or from [Create Query Table](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/QUERY_TABLES.md#2-create-query-table). |
-| **`selectedColumns` takes column display names** | Fetch them with [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md). An unmatched name fails the create call with `8015`; the job is never created. |
+| **`selectedColumns` takes column display names** | Fetch them with [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata). An unmatched name fails the create call with `8015`; the job is never created. |
 | **Export permission is granted by the sharing APIs** | The `export` share permission set by [Share Views](../08%20%C2%B7%20Share%20%26%20Publish/SHARING.md#2-share-views) is what both creation APIs check. For a SQL query export it is checked on **every table the query touches**. See [Permission Model](#permission-model). |
 | **`callbackUrl` replaces the poll, it does not replace step 4** | The callback fires when the job reaches a terminal state and carries the same fields as [Get Export Job Details](#3-get-export-job-details), but you still have to call [Download Exported Data](#4-download-exported-data) to get the bytes. |
 | **The job is owned by its creator** | Only the user who created the job can poll or download it. See [Permission Model](#permission-model). |
@@ -765,7 +765,7 @@ This is the case the synchronous export cannot serve at all.
 | **Validation happens before the job exists** | A bad `criteria`, an unmatched `selectedColumns` name, an unreachable `callbackUrl`, or a permission failure all produce an error response and **no** `jobId`. |
 | **Creation success is not export success** | Failures while producing the file surface as `jobCode` `1003` on [Get Export Job Details](#3-get-export-job-details), never on this response. |
 | **`criteria` is not accepted by the SQL query variant** | And `sqlQuery` / `tableCriteriaList` are not accepted here. See [Filtering: `criteria` and `tableCriteriaList`](#filtering-criteria-and-tablecriterialist). |
-| **Dependency chain:** | [Get View List](../06%20%C2%B7%20Views%20Management/VIEW_OPERATIONS.md#6-get-view-list) → `<view-id>`; [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md) → `selectedColumns` names → Create Export Job using View ID (Asynchronous) → `data.jobId` → [Get Export Job Details](#3-get-export-job-details) → [Download Exported Data](#4-download-exported-data). |
+| **Dependency chain:** | [Get View List](../06%20%C2%B7%20Views%20Management/VIEW_OPERATIONS.md#6-get-view-list) → `<view-id>`; [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata) → `selectedColumns` names → Create Export Job using View ID (Asynchronous) → `data.jobId` → [Get Export Job Details](#3-get-export-job-details) → [Download Exported Data](#4-download-exported-data). |
 
 ### Error Codes
 
@@ -774,7 +774,7 @@ This is the case the synchronous export cannot serve at all.
 | 7104 | `META_OBJECT_NOT_PRESENT` — The view does not exist. | Verify `<view-id>` with [Get View List](../06%20%C2%B7%20Views%20Management/VIEW_OPERATIONS.md#6-get-view-list). |
 | 7301 | `SECURITY_NOT_PERMITTED` — The caller lacks Export permission on the view, or the view does not belong to `<workspace-id>`. | Ensure the caller is an Account Admin, Organization Admin, Workspace Admin, or View Owner, or holds Export permission on the view. |
 | 7327 | `FILTER_CRITERIA_INVALID` — `criteria` parsed but could not be converted into a query. | Simplify the expression and check operator and value types. |
-| 7330 | `UNKNOWN_COLUMN_IN_FILTERCRITERIA` — A column named in `criteria` does not exist in the view. | Check the name against [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md). |
+| 7330 | `UNKNOWN_COLUMN_IN_FILTERCRITERIA` — A column named in `criteria` does not exist in the view. | Check the name against [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata). |
 | 7331 | `FILTERCRITERIA_PARSE_ERROR` — `criteria` is syntactically malformed. | Check quoting: double quotes around column names, single quotes around string literals. |
 | 7332 | `UNKNOWN_TABLE_IN_FILTERCRITERIA` — A table qualifier in `criteria` is not part of the view. | Qualify columns only with tables the view uses. |
 | 7333 | `INVALID_GROUP_FUNC_USE_IN_FILTERCRITERIA` — An aggregate function was used in `criteria`. | Filter on raw column values instead. |
@@ -786,7 +786,7 @@ This is the case the synchronous export cannot serve at all.
 | 7827 | `EXP_PDF_RECORD_LIMIT` — The PDF exceeds 1,000,000 cells. | Narrow the export with `criteria` or `selectedColumns`. |
 | 8001 | `INVALID_RESP_FORMAT` — `responseFormat` is not a supported value. | Send one of `csv`, `json`, `xml`, `xls`, `pdf`, `html`, `image`. |
 | 8014 | `API_IMAGE_RESPONSE_NOT_POSSIBLE` — `image` was requested for a view that is not a chart. | Export charts as images; use `pdf` or `html` otherwise. |
-| 8015 | `API_EXPORT_COLUMN_NOT_PRESENT` — A name in `selectedColumns` does not match any column in the view. | Check the display names with [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md). |
+| 8015 | `API_EXPORT_COLUMN_NOT_PRESENT` — A name in `selectedColumns` does not match any column in the view. | Check the display names with [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata). |
 | 8017 | `INVALID_IMAGE_FORMAT` — `imageFormat` is not `png`, `jpg`, or `jpeg`. | Send one of the three supported values. |
 | 8088 | `SECURITY_CONTROLS_FEATURE_DISABLED` — Export is disabled for the organization. | Ask an Organization Admin to re-enable export. |
 | 8119 | `INVALID_VALUE_FOR_ATTRIBUTE` — A numeric or enumerated attribute is outside its permitted set, or a dashboard was requested in a format other than PDF or HTML. | Correct the value; see [Appendix E](#appendix-e--enum-reference). |
@@ -1200,7 +1200,7 @@ The decoded `CONFIG` above is `{"responseFormat":"csv","criteria":"\"Region\"='E
 - **`selectedColumns` silently does nothing for charts, pivots, summary views, and dashboards.** Only tables and tabular views honour it.
 - **`criteria` is validated up front.** A bad expression costs you an error response, not a wasted job.
 - **Page setup is shared with Email Schedules.** `paperSize`, `paperStyle`, the four margins, `showTitle`, `showDesc`, `exportLanguage`, and the six header/footer slots use the same value sets as [Create Email Schedule](../09%20%C2%B7%20Schedules%20%26%20Alerts/EMAIL_SCHEDULES.md#2-create-email-schedule).
-- **Dependency chain:** [Get View List](../06%20%C2%B7%20Views%20Management/VIEW_OPERATIONS.md#6-get-view-list) + [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md) → Create Export Job using View ID (Asynchronous) → `data.jobId` → [Get Export Job Details](#3-get-export-job-details) → [Download Exported Data](#4-download-exported-data).
+- **Dependency chain:** [Get View List](../06%20%C2%B7%20Views%20Management/VIEW_OPERATIONS.md#6-get-view-list) + [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata) → Create Export Job using View ID (Asynchronous) → `data.jobId` → [Get Export Job Details](#3-get-export-job-details) → [Download Exported Data](#4-download-exported-data).
 
 ### Get Export Job Details
 

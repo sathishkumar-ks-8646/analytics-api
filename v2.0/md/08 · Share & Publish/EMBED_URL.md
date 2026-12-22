@@ -325,7 +325,7 @@ ZANALYTICS-ORGID: 700000654321
 | 8060 | `DOMAIN_NOT_EXIST` — The `domainName` supplied does not exist. | Use a domain returned by the [Domain and White Label APIs](../03%20%C2%B7%20Workspace%20Management/DOMAIN_AND_WHITE_LABEL.md). |
 | 8061 | `DOMAIN_DOES_NOT_BELONGS_TO_USER` — The caller is not an admin of the supplied `domainName`. | Call as an admin of that portal domain, or omit `domainName`. |
 | 8080 | `INVALID_JSON_CONFIGURATION` — CONFIG is not valid JSON, was not URL-encoded correctly, contains an unsupported key, or violates a type/length constraint. | Stringify and URL-encode the CONFIG object, and send only the documented keys. |
-| 8154 | `COLUMN_NOT_PRESENT_IN_TABLE` — A column in a `vudColumns`/`drillColumns` array (or in `criteria`) does not exist in the given table. | Verify column names via [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md). |
+| 8154 | `COLUMN_NOT_PRESENT_IN_TABLE` — A column in a `vudColumns`/`drillColumns` array (or in `criteria`) does not exist in the given table. | Verify column names via [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata). |
 | 8177 | `MAX_ALLOWED_VALUE_EXCEEDED` — `validityPeriod` exceeds the maximum of 86400 seconds (1 day). | Send a value of 86400 seconds or less. |
 | 8241 | `SYSTEM_TAG_DATA_WARNING_V2_VALIDATION_CONFIRMATION` — The view carries a restricted DATA_WARNING system tag. | Review the warning, then resend with `"validateSystemTags": false` to confirm. |
 | 8535 | `INVALID_OAUTHTOKEN` — Invalid or expired OAuth token. | Provide a valid token with scope `ZohoAnalytics.embed.read`. |
@@ -575,7 +575,7 @@ ZANALYTICS-ORGID: 700000654321
 | `embedUrls[].vudConfig` | JSONObject | Present **only** when the URL was minted with a VUD column restriction. Absent otherwise. |
 | `vudConfig.vudConfigModel` | String | `"include"` — `vudColumns` lists the only columns visible in View Underlying Data; or `"exclude"` — `vudColumns` lists the columns hidden from it. Derived from whether `vudColumns` or `vudColumnsToExclude` was sent at mint time. |
 | `vudConfig.vudTables` | JSONArray of String | IDs of the underlying tables involved in the VUD restriction. |
-| `vudConfig.vudColumns` | JSONArray of String | Column **IDs** (not names) covered by the restriction, flattened across all tables in `vudTables`. Resolve to names via [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md). |
+| `vudConfig.vudColumns` | JSONArray of String | Column **IDs** (not names) covered by the restriction, flattened across all tables in `vudTables`. Resolve to names via [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata). |
 | `embedUrls[].drillConfig` | JSONObject | Present **only** when the URL was minted with a drill-down column restriction. Absent otherwise. |
 | `drillConfig.drillConfigModel` | String | `"include"` — `drillColumns` lists the only drillable columns; or `"exclude"` — `drillColumns` lists the columns excluded from drill-down. |
 | `drillConfig.drillColumns` | JSONArray of String | Column **IDs** (not names) covered by the drill restriction, flattened across tables. Note there is no `drillTables` counterpart to `vudConfig.vudTables`. |
@@ -590,7 +590,7 @@ ZANALYTICS-ORGID: 700000654321
 | **`criteria` is returned decrypted** | The filter is stored encrypted but decrypted for this response, so the payload can expose tenant identifiers or customer names. Restrict who may call this API and avoid logging the response. |
 | **`vudConfig` / `drillConfig` are conditional** | They appear only when the corresponding restriction was applied at mint time. Test for key presence rather than assuming a fixed schema. |
 | **Model flags are translated for you** | The stored numeric model is converted to the readable strings `"include"` / `"exclude"` in this response — you never see the internal integer. |
-| **Columns come back as IDs, not names** | Unlike the request side of [Get Embed URL](#1-get-embed-url), which takes `tableName` / `columnNames`, this response returns numeric IDs as strings. Round-tripping requires resolving them via [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md). |
+| **Columns come back as IDs, not names** | Unlike the request side of [Get Embed URL](#1-get-embed-url), which takes `tableName` / `columnNames`, this response returns numeric IDs as strings. Round-tripping requires resolving them via [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata). |
 | **`permissions` is narrower than the sharing permission object** | Exactly five keys, always present. Do not expect the row-write, `share`, `discussion`, `drillThrough`, or preset permissions that appear in [Get Shared Details](SHARING.md#4-get-shared-details). |
 | **The natural verification step after minting or revoking** | Calling this API immediately after [Get Embed URL](#1-get-embed-url) shows the new entry; calling it after [Delete Embed URL](#3-delete-embed-url) confirms the entry is gone (or that the array is now empty). |
 | **Not callable from a portal domain** | See [White Label / Client Portal Behaviour](#white-label--client-portal-behaviour). |
@@ -832,7 +832,7 @@ CONFIG={"deleteAllUrls":true}
 - **Its default view is incomplete on purpose.** Expired entries are filtered out unless `includeExpiredUrls: true` is sent, so a `[]` response does not mean nothing was ever issued. Always use the flag for a genuine audit.
 - **It returns decrypted `criteria`.** That makes the response materially more sensitive than the other reads in this family — a tenant-scoped filter can name the tenant. Restrict access and avoid logging.
 - **Expiry is raw milliseconds with no helper flag.** There is no `isExpired` boolean and no formatted date; compare `expiryTime` against the current time yourself.
-- **Columns come back as IDs while the request side takes names.** The asymmetry with [Get Embed URL](#1-get-embed-url)'s `tableName`/`columnNames` shape means a read-modify-remint workflow must resolve IDs through [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md) first.
+- **Columns come back as IDs while the request side takes names.** The asymmetry with [Get Embed URL](#1-get-embed-url)'s `tableName`/`columnNames` shape means a read-modify-remint workflow must resolve IDs through [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata) first.
 - **Higher role bar than Get Embed URL.** Minting is available to workspace owners and OEM-enabled users; listing and revoking are restricted to Account Admins and Organization Admins. An integration user that can create URLs may well be unable to enumerate them.
 - **Dependency chain:** [Get View List](../06%20%C2%B7%20Views%20Management/VIEW_OPERATIONS.md#6-get-view-list) → `<view-id>` → Fetch All Embed URLs → `rsConfig` → [Delete Embed URL](#3-delete-embed-url).
 

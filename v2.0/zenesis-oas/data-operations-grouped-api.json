@@ -212,7 +212,7 @@
               {
                 "name": "8016",
                 "description": "APINOCOLUMNPRESENT — None of the supplied column names matched a column in the table.",
-                "resolution": "Check the names via Get Columns."
+                "resolution": "Check the names via Get Table Metadata."
               },
               {
                 "name": "8504",
@@ -406,7 +406,7 @@
               {
                 "name": "7330",
                 "description": "UNKNOWNCOLUMNINFILTERCRITERIA — A column referenced in criteria does not exist in the table.",
-                "resolution": "Verify the column names in criteria via Get Columns."
+                "resolution": "Verify the column names in criteria via Get Table Metadata."
               },
               {
                 "name": "7405",
@@ -426,7 +426,7 @@
               {
                 "name": "8016",
                 "description": "APINOCOLUMNPRESENT — None of the supplied column names matched a column in the table.",
-                "resolution": "Check the names via Get Columns."
+                "resolution": "Check the names via Get Table Metadata."
               },
               {
                 "name": "8062",
@@ -605,7 +605,7 @@
               {
                 "name": "7330",
                 "description": "UNKNOWNCOLUMNINFILTERCRITERIA — A column referenced in criteria does not exist in the table.",
-                "resolution": "Verify the column names in criteria via Get Columns."
+                "resolution": "Verify the column names in criteria via Get Table Metadata."
               },
               {
                 "name": "7405",
@@ -1083,7 +1083,7 @@
               {
                 "name": "7107",
                 "description": "METAOBJECTNOTPRESENT — A column named in matchingColumns is not present in the table.",
-                "resolution": "Verify the names via Get Columns."
+                "resolution": "Verify the names via Get Table Metadata."
               },
               {
                 "name": "7164",
@@ -1411,7 +1411,7 @@
               {
                 "name": "7330",
                 "description": "UNKNOWNCOLUMNINFILTERCRITERIA — A column named in criteria does not exist in the view.",
-                "resolution": "Check the name against Get Columns."
+                "resolution": "Check the name against Get Table Metadata."
               },
               {
                 "name": "7331",
@@ -1496,7 +1496,7 @@
               {
                 "name": "8015",
                 "description": "APIEXPORTCOLUMNNOTPRESENT — A name in selectedColumns does not match any column in the view.",
-                "resolution": "Check the display names with Get Columns."
+                "resolution": "Check the display names with Get Table Metadata."
               },
               {
                 "name": "8017",
@@ -2385,7 +2385,7 @@
               {
                 "name": "7107",
                 "description": "METAOBJECTNOTPRESENT — A column named in matchingColumns is not present in the table.",
-                "resolution": "Verify the names via Get Columns."
+                "resolution": "Verify the names via Get Table Metadata."
               },
               {
                 "name": "7164",
@@ -2734,7 +2734,7 @@
               {
                 "name": "7330",
                 "description": "UNKNOWNCOLUMNINFILTERCRITERIA — A column named in criteria does not exist in the view.",
-                "resolution": "Check the name against Get Columns."
+                "resolution": "Check the name against Get Table Metadata."
               },
               {
                 "name": "7331",
@@ -2794,7 +2794,7 @@
               {
                 "name": "8015",
                 "description": "APIEXPORTCOLUMNNOTPRESENT — A name in selectedColumns does not match any column in the view.",
-                "resolution": "Check the display names with Get Columns."
+                "resolution": "Check the display names with Get Table Metadata."
               },
               {
                 "name": "8017",
@@ -3354,7 +3354,7 @@
               {
                 "name": "7107",
                 "description": "METAOBJECTNOTPRESENT — A column named in matchingColumns is not present.",
-                "resolution": "Verify the names via Get Columns."
+                "resolution": "Verify the names via Get Table Metadata."
               },
               {
                 "name": "7164",

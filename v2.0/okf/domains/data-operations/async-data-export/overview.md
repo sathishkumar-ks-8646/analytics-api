@@ -110,7 +110,7 @@ These four are not four independent APIs. They are one pipeline, and the `jobId`
 ```
  [Get View List] ─────► <view-id> ──┐
                                     │
- [Get Columns] ──► column names ────┤
+ [Get Table Metadata] ──► names ────┤
    (selectedColumns)                │
                                     ▼
                     2. Create Export Job using View ID  ──┐
@@ -140,7 +140,7 @@ These four are not four independent APIs. They are one pipeline, and the `jobId`
 | **The two creation APIs differ only in their source** | One takes a saved view via `<view-id>`, the other an ad-hoc `sqlQuery`. Both feed the identical job pipeline, and steps 3 and 4 cannot tell them apart. |
 | **Their CONFIG sets are close but not identical** | `criteria` and `applyDefaultUF` exist only for the view export; `sqlQuery` and `tableCriteriaList` only for the SQL query export. See [Filtering: `criteria` and `tableCriteriaList`](overview.md#filtering-criteria-and-tablecriterialist). |
 | **`<view-id>` comes from elsewhere** | Get it from [Get View List](../../views-management/view-operations/get-views.md), from [Import Data into a New Table (Synchronous)](../sync-data-import/import-data-new-table.md), or from [Create Query Table](../../data-modeling-and-schema/query-tables/create-query-table.md). |
-| **`selectedColumns` takes column display names** | Fetch them with [Get Columns](../../data-modeling-and-schema/columns/overview.md). An unmatched name fails the create call with `8015`; the job is never created. |
+| **`selectedColumns` takes column display names** | Fetch them with [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md). An unmatched name fails the create call with `8015`; the job is never created. |
 | **Export permission is granted by the sharing APIs** | The `export` share permission set by [Share Views](../../share-and-publish/sharing/share-views.md) is what both creation APIs check. For a SQL query export it is checked on **every table the query touches**. See [Permission Model](overview.md#permission-model). |
 | **`callbackUrl` replaces the poll, it does not replace step 4** | The callback fires when the job reaches a terminal state and carries the same fields as [Get Export Job Details](get-export-job-details.md), but you still have to call [Download Exported Data](download-exported-data.md) to get the bytes. |
 | **The job is owned by its creator** | Only the user who created the job can poll or download it. See [Permission Model](overview.md#permission-model). |
@@ -445,7 +445,7 @@ Sending `password` changes **how** the file is delivered, not only whether it is
 - **`selectedColumns` silently does nothing for charts, pivots, summary views, and dashboards.** Only tables and tabular views honour it.
 - **`criteria` is validated up front.** A bad expression costs you an error response, not a wasted job.
 - **Page setup is shared with Email Schedules.** `paperSize`, `paperStyle`, the four margins, `showTitle`, `showDesc`, `exportLanguage`, and the six header/footer slots use the same value sets as [Create Email Schedule](../../schedules-and-alerts/email-schedules/create-email-schedule.md).
-- **Dependency chain:** [Get View List](../../views-management/view-operations/get-views.md) + [Get Columns](../../data-modeling-and-schema/columns/overview.md) → Create Export Job using View ID (Asynchronous) → `data.jobId` → [Get Export Job Details](get-export-job-details.md) → [Download Exported Data](download-exported-data.md).
+- **Dependency chain:** [Get View List](../../views-management/view-operations/get-views.md) + [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md) → Create Export Job using View ID (Asynchronous) → `data.jobId` → [Get Export Job Details](get-export-job-details.md) → [Download Exported Data](download-exported-data.md).
 
 ## Get Export Job Details
 

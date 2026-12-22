@@ -114,7 +114,7 @@ The two imports are two halves of one workflow, joined by the `viewId` that the 
 | Add this month's rows to that dataset | [Import Data into an Existing Table (Synchronous)](import-data-existing-table.md) with `importType: "APPEND"` |
 | Replace the dataset wholesale | [Import Data into an Existing Table (Synchronous)](import-data-existing-table.md) with `importType: "TRUNCATEADD"` |
 | Merge updates by key | [Import Data into an Existing Table (Synchronous)](import-data-existing-table.md) with `importType: "UPDATEADD"` + `matchingColumns` |
-| Verify what landed | [Get View Details](../../views-management/view-operations/get-view-details.md) or [Get Columns](../../data-modeling-and-schema/columns/overview.md) on the `viewId` |
+| Verify what landed | [Get View Details](../../views-management/view-operations/get-view-details.md) or [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md) on the `viewId` |
 
 ---
 
@@ -189,7 +189,7 @@ The new-table import has no such checks — there is no existing table yet — b
 - **It cannot change an existing column's type.** `columnDataTypes` entries for columns already in the table are silently discarded, so this attribute only affects columns the import introduces.
 - **No `viewId` in the response**, since the destination was already known — the response is otherwise identical to that of [Import Data into a New Table (Synchronous)](import-data-new-table.md).
 - **The table is DDL-locked for the duration**, so concurrent structural changes are blocked and a competing import fails with [`7092`](../../../foundations/error-codes.md#error-7092).
-- **Dependency chain:** [Import Data into a New Table (Synchronous)](import-data-new-table.md) or [Get View List](../../views-management/view-operations/get-views.md) → `<view-id>` → [Get Columns](../../data-modeling-and-schema/columns/overview.md) → Import Data into an Existing Table (Synchronous).
+- **Dependency chain:** [Import Data into a New Table (Synchronous)](import-data-new-table.md) or [Get View List](../../views-management/view-operations/get-views.md) → `<view-id>` → [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md) → Import Data into an Existing Table (Synchronous).
 
 ---
 

@@ -45,8 +45,8 @@ This API is a **terminal consumer**: it produces a file and changes nothing. Eve
  [Get View List]  ─────────────────►  <view-id>
         │                                  │
         │                                  ▼
- [Get Columns] ──► column display names ──►  1. Export Data from a View
-        │              (selectedColumns)     (GET .../views/<view-id>/data)
+ [Get Table Metadata] ──► display names ──►  1. Export Data from a View
+        │                (selectedColumns)   (GET .../views/<view-id>/data)
         │                                  │
         │                                  ├──► CSV / JSON / XML / XLS
         │                                  ├──► PDF / HTML
@@ -58,9 +58,9 @@ This API is a **terminal consumer**: it produces a file and changes nothing. Eve
 | Relationship | Detail |
 |--------------|--------|
 | **`<view-id>` comes from elsewhere** | This API never returns a view ID; it consumes one. Get it from [Get View List](../06%20%C2%B7%20Views%20Management/VIEW_OPERATIONS.md#6-get-view-list), or from the response of [Import Data into a New Table (Synchronous)](SYNC_DATA_IMPORT.md#1-import-data-into-a-new-table-synchronous), or from [Create Query Table](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/QUERY_TABLES.md#2-create-query-table). |
-| **`selectedColumns` takes column *display names*, not IDs** | Fetch them with [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md). A name that does not match any column in the view fails with `8015` — the whole export fails, nothing partial is returned. |
+| **`selectedColumns` takes column *display names*, not IDs** | Fetch them with [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata). A name that does not match any column in the view fails with `8015` — the whole export fails, nothing partial is returned. |
 | **Export permission is granted by the sharing APIs** | The `export` share permission set by [Share Views](../08%20%C2%B7%20Share%20%26%20Publish/SHARING.md#2-share-views) is exactly the permission this API checks. See [Permission Model](#permission-model). |
-| **Hidden and personal-data columns are decided at design time** | Whether a column is hidden, or marked as personal data, is set through the column APIs; this export only chooses whether to *include* such columns. See [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md). |
+| **Hidden and personal-data columns are decided at design time** | Whether a column is hidden, or marked as personal data, is set through the [Columns APIs](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md); this export only chooses whether to *include* such columns. Read a column's `isHidden` flag with [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata). |
 | **`criteria` shares its grammar with the Row APIs** | The same filter-expression syntax used by [Update Row](ROW_OPERATIONS.md#2-update-row) and [Delete Row](ROW_OPERATIONS.md#3-delete-row) applies here — see [`criteria` Syntax](#criteria-syntax). |
 | **Restricted views must go through the asynchronous export** | Dashboards, Query Tables, live-connect views, and large tables are rejected here with `8133`. They are handled by the bulk export APIs under `/restapi/v2/bulk/...`. |
 | **The same export settings drive Email Schedules** | Page setup, paper size, margins, header/footer slots, and `exportLanguage` carry the same meanings and the same value sets in [Create Email Schedule](../09%20%C2%B7%20Schedules%20%26%20Alerts/EMAIL_SCHEDULES.md#2-create-email-schedule). A page layout tuned here can be reused there. |
@@ -85,7 +85,7 @@ This API is a **terminal consumer**: it produces a file and changes nothing. Eve
 **Export only three columns of a table, password protected**
 
 ```
-[Get Columns] → column display names → Export Data from a View
+[Get Table Metadata] → display names → Export Data from a View
                                        CONFIG={"selectedColumns":[...],"password":"..."}
 ```
 
@@ -691,7 +691,7 @@ The success body is a file, not a JSON envelope, so there are structured fields 
 | **The whole export is atomic from the caller's point of view** | Because validation happens up front and the file is streamed afterwards, a validation failure yields a clean JSON error and no partial file. A size limit tripped mid-stream (`7830`) resets the buffer and returns the error instead. |
 | **Personal-data handling is role-dependent** | For a non-administering caller, `showPersonalCols` is ignored and personal columns are included. Do not rely on this attribute as a redaction mechanism for shared users — see [Permission Model](#permission-model). |
 | **Dashboard-only page-setup attributes are silently ignored** | `generateTOC`, `dashboardLayout`, and `zoomFactor` describe multi-view dashboard PDFs, which this API cannot produce. |
-| **Dependency chain:** | [Get View List](../06%20%C2%B7%20Views%20Management/VIEW_OPERATIONS.md#6-get-view-list) → `<view-id>`; [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md) → `selectedColumns` names → Export Data from a View → the file. |
+| **Dependency chain:** | [Get View List](../06%20%C2%B7%20Views%20Management/VIEW_OPERATIONS.md#6-get-view-list) → `<view-id>`; [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata) → `selectedColumns` names → Export Data from a View → the file. |
 
 ### Error Codes
 
@@ -700,7 +700,7 @@ The success body is a file, not a JSON envelope, so there are structured fields 
 | 7104 | `META_OBJECT_NOT_PRESENT` — The view does not exist. | Verify `<view-id>` with [Get View List](../06%20%C2%B7%20Views%20Management/VIEW_OPERATIONS.md#6-get-view-list). |
 | 7301 | `SECURITY_NOT_PERMITTED` — The caller lacks Export permission on the view, or the view does not belong to `<workspace-id>`. | Ensure the caller is an Account Admin, Organization Admin, Workspace Admin, or View Owner, or holds Export permission on the view. |
 | 7327 | `FILTER_CRITERIA_INVALID` — `criteria` parsed but could not be converted into a query. | Simplify the expression and check operator and value types. |
-| 7330 | `UNKNOWN_COLUMN_IN_FILTERCRITERIA` — A column named in `criteria` does not exist in the view. | Check the name against [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md). |
+| 7330 | `UNKNOWN_COLUMN_IN_FILTERCRITERIA` — A column named in `criteria` does not exist in the view. | Check the name against [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata). |
 | 7331 | `FILTERCRITERIA_PARSE_ERROR` — `criteria` is syntactically malformed. | Check quoting: double quotes around column names, single quotes around string literals. |
 | 7332 | `UNKNOWN_TABLE_IN_FILTERCRITERIA` — A table qualifier in `criteria` is not part of the view. | Qualify columns only with tables the view actually uses. |
 | 7333 | `INVALID_GROUP_FUNC_USE_IN_FILTERCRITERIA` — An aggregate function was used in `criteria`. | Remove `sum`, `avg`, `count`, and similar functions; filter on raw column values instead. |
@@ -717,7 +717,7 @@ The success body is a file, not a JSON envelope, so there are structured fields 
 | 7830 | `EXP_ALL_RECORD_LIMIT` — The exported payload exceeds 100 MB. | Split the export with `criteria`, or use the asynchronous export. |
 | 8001 | `INVALID_RESP_FORMAT` — `responseFormat` is not a supported value. | Send one of `csv`, `json`, `xml`, `xls`, `pdf`, `html`, `image`. |
 | 8014 | `API_IMAGE_RESPONSE_NOT_POSSIBLE` — `image` was requested for a view that is not a chart. | Export charts as images; use `pdf` or `html` for tables and reports. |
-| 8015 | `API_EXPORT_COLUMN_NOT_PRESENT` — A name in `selectedColumns` does not match any column in the view. | Check the display names with [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md). |
+| 8015 | `API_EXPORT_COLUMN_NOT_PRESENT` — A name in `selectedColumns` does not match any column in the view. | Check the display names with [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata). |
 | 8017 | `INVALID_IMAGE_FORMAT` — `imageFormat` is not `png`, `jpg`, or `jpeg`. | Send one of the three supported values. |
 | 8088 | `SECURITY_CONTROLS_FEATURE_DISABLED` — Export has been disabled for the organization by an administrator. | Ask an Organization Admin to re-enable export in the organization's security controls. |
 | 8119 | `INVALID_VALUE_FOR_ATTRIBUTE` — A numeric or enumerated attribute is outside its permitted set. The message names the attribute and the accepted values. | Correct the value; see [Appendix E](#appendix-e--enum-reference). |
@@ -776,7 +776,7 @@ The decoded `CONFIG` above is `{"responseFormat":"csv","criteria":"\"Region\"='E
 - **Password protection changes the response content type.** For `csv`, `json`, `xml`, `html`, and `image` the payload becomes a ZIP. This is the most common cause of "the exported file is corrupt" reports.
 - **`showPersonalCols` is a convenience for administrators, not an access control.** For any other caller it is ignored and personal columns are included. Column-level restriction for shared users belongs in [Share Views](../08%20%C2%B7%20Share%20%26%20Publish/SHARING.md#2-share-views).
 - **Page-setup values are shared with Email Schedules.** `paperSize`, `paperStyle`, the four margins, `showTitle`, `showDesc`, `exportLanguage`, and the six header/footer slots use the same value sets as [Create Email Schedule](../09%20%C2%B7%20Schedules%20%26%20Alerts/EMAIL_SCHEDULES.md#2-create-email-schedule). A layout proven here can be transplanted there unchanged.
-- **Dependency chain:** [Get View List](../06%20%C2%B7%20Views%20Management/VIEW_OPERATIONS.md#6-get-view-list) + [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md) → Export Data from a View → the exported file. Nothing consumes this API's output within the V2 surface; it is the end of the line.
+- **Dependency chain:** [Get View List](../06%20%C2%B7%20Views%20Management/VIEW_OPERATIONS.md#6-get-view-list) + [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata) → Export Data from a View → the exported file. Nothing consumes this API's output within the V2 surface; it is the end of the line.
 
 ---
 

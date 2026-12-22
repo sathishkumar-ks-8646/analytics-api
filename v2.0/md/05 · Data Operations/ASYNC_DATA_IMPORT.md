@@ -686,7 +686,7 @@ Content-Type: text/csv
 | **Existing columns keep their types** | `columnDataTypes` entries naming an existing column are discarded. |
 | **Validation is split across two phases** | Structural problems (bad `importType`, unknown `matchingColumns`, missing permission) fail synchronously at job creation; data problems (unparseable values, type mismatches) surface later as `jobCode` `1003`. |
 | **`callbackUrl` forces asynchronous handling** | As in [Create Import Job for a New Table (Asynchronous)](#1-create-import-job-for-a-new-table-asynchronous). |
-| **Dependency chain** | [Get View List](../06%20%C2%B7%20Views%20Management/VIEW_OPERATIONS.md#6-get-view-list) → `<view-id>` → [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md) (to pick `matchingColumns`) → Create Import Job → `data.jobId` → [Get Import Job Details](#5-get-import-job-details). |
+| **Dependency chain** | [Get View List](../06%20%C2%B7%20Views%20Management/VIEW_OPERATIONS.md#6-get-view-list) → `<view-id>` → [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata) (to pick `matchingColumns`) → Create Import Job → `data.jobId` → [Get Import Job Details](#5-get-import-job-details). |
 
 ### Error Codes
 
@@ -694,7 +694,7 @@ Content-Type: text/csv
 |------|--------|----------|
 | 7092 | `DDL_LOCK_SINCE_IMPORT_IN_PROGRESS` — Another import is holding a DDL lock on this table. | Retry once it has finished. |
 | 7104 | `META_OBJECT_NOT_PRESENT` — The view does not exist. | Verify `<view-id>`. |
-| 7107 | `META_OBJECT_NOT_PRESENT` — A column named in `matchingColumns` is not present in the table. | Verify the names via [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md). |
+| 7107 | `META_OBJECT_NOT_PRESENT` — A column named in `matchingColumns` is not present in the table. | Verify the names via [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata). |
 | 7164 | `SYSTEM_TABLE_DATA_MOD` — System table data cannot be modified. | Target a user-created table. |
 | 7165 | `SNAPSHOT_TABLE_DATAMOD` — Snapshot table data cannot be modified. | Target a non-snapshot table. |
 | 7203 | `IMPORT_FILE_EMPTY` — No file was uploaded, or it is empty. | Attach a non-empty `FILE` part. |
@@ -1137,7 +1137,7 @@ Content-Type: text/csv
 | **The required permission depends on `importType`** | Checked when the job is opened, on the first batch. |
 | **CSV only** | No `fileType` attribute. |
 | **The job must be closed** | Without `isLastBatch: true` the job never commits and holds a concurrent-job slot. |
-| **Dependency chain** | [Get View List](../06%20%C2%B7%20Views%20Management/VIEW_OPERATIONS.md#6-get-view-list) → `<view-id>` → [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md) → first batch → `data.batchKey` + `data.jobId` → follow-up batches → final batch → [Get Import Job Details](#5-get-import-job-details). |
+| **Dependency chain** | [Get View List](../06%20%C2%B7%20Views%20Management/VIEW_OPERATIONS.md#6-get-view-list) → `<view-id>` → [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata) → first batch → `data.batchKey` + `data.jobId` → follow-up batches → final batch → [Get Import Job Details](#5-get-import-job-details). |
 
 ### Error Codes
 
@@ -1145,7 +1145,7 @@ Content-Type: text/csv
 |------|--------|----------|
 | 7092 | `DDL_LOCK_SINCE_IMPORT_IN_PROGRESS` — Another import holds a DDL lock on this table. | Retry once it has finished. |
 | 7104 | `META_OBJECT_NOT_PRESENT` — The view does not exist. | Verify `<view-id>`. |
-| 7107 | `META_OBJECT_NOT_PRESENT` — A column named in `matchingColumns` is not present. | Verify the names via [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md). |
+| 7107 | `META_OBJECT_NOT_PRESENT` — A column named in `matchingColumns` is not present. | Verify the names via [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata). |
 | 7164 | `SYSTEM_TABLE_DATA_MOD` — System table data cannot be modified. | Target a user-created table. |
 | 7165 | `SNAPSHOT_TABLE_DATAMOD` — Snapshot table data cannot be modified. | Target a non-snapshot table. |
 | 7203 | `IMPORT_FILE_EMPTY` — No file was uploaded for this batch, or it is empty. | Attach a non-empty `FILE` part. |
@@ -1372,7 +1372,7 @@ ZANALYTICS-ORGID: 700000654321
 | **`1005` also means "expired"** | A `jobId` that was valid an hour ago returns `JOB NOT FOUND` once the summary has been discarded — the code does not distinguish "never existed" from "no longer retained". |
 | **Poll roughly every 10 seconds** | Frequent enough to be responsive, sparse enough to avoid needless load. Stop on `1003`, `1004`, or `1005`. |
 | **Callback delivers this same payload** | If `callbackUrl` was supplied, the body POSTed to it is exactly this `data` structure. |
-| **Dependency chain** | Any of the four import APIs above → `data.jobId` → Get Import Job Details → `jobInfo.viewId` → [Row APIs](ROW_OPERATIONS.md), [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md). |
+| **Dependency chain** | Any of the four import APIs above → `data.jobId` → Get Import Job Details → `jobInfo.viewId` → [Row APIs](ROW_OPERATIONS.md), [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata). |
 
 ### Error Codes
 
@@ -1450,7 +1450,7 @@ Content-Type: text/csv
 - **Validation is split across two phases.** Structural errors (`importType`, `matchingColumns`, permissions) fail synchronously; data errors surface later as `jobCode` `1003`. A 200 here proves only that the *configuration* was acceptable.
 - **`UPDATEADD` matches on values.** `matchingColumns` names the columns whose values form the key; there is no row ID involved.
 - **Existing columns keep their types.** `columnDataTypes` only influences columns the import adds.
-- **Dependency chain:** [Get View List](../06%20%C2%B7%20Views%20Management/VIEW_OPERATIONS.md#6-get-view-list) → [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md) → Create Import Job → `jobId` → [Get Import Job Details](#5-get-import-job-details).
+- **Dependency chain:** [Get View List](../06%20%C2%B7%20Views%20Management/VIEW_OPERATIONS.md#6-get-view-list) → [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata) → Create Import Job → `jobId` → [Get Import Job Details](#5-get-import-job-details).
 
 ### Batch Import Data into New Table
 
@@ -1468,7 +1468,7 @@ Content-Type: text/csv
 - **The permission check happens on the first batch**, against the `importType` declared there.
 - **Configuration is read once**, exactly as in the new-table variant.
 - **The job must be closed.** An abandoned job holds a concurrent-job slot and, for `TRUNCATEADD`, never applies any of the uploaded data.
-- **Dependency chain:** [Get View List](../06%20%C2%B7%20Views%20Management/VIEW_OPERATIONS.md#6-get-view-list) → [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md) → first batch → follow-up batches → final batch → [Get Import Job Details](#5-get-import-job-details).
+- **Dependency chain:** [Get View List](../06%20%C2%B7%20Views%20Management/VIEW_OPERATIONS.md#6-get-view-list) → [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata) → first batch → follow-up batches → final batch → [Get Import Job Details](#5-get-import-job-details).
 
 ### Get Import Job Details
 

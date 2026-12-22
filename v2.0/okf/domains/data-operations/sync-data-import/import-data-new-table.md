@@ -427,7 +427,7 @@ Code samples in cURL, C#, Go, Java, PHP, Python, Node.js, Ruby, Deluge (Zoho scr
 | **Column-count ceiling** | A source with more columns than the table format permits fails with `7478`, and a row with more fields than expected fails with `7208`. |
 | **No `criteria`** | Row selection is by file content and `skipTop` only. |
 | **No callback** | Callback notification belongs to the asynchronous/bulk import APIs; the synchronous ones return everything inline. |
-| **Dependency chain** | [Get Workspace List](../../workspace-management/workspace-operations/overview.md) → `<workspace-id>` → Import Data into a New Table (Synchronous) → `data.viewId` → [Import Data into an Existing Table (Synchronous)](import-data-existing-table.md), [Row APIs](../row-operations/overview.md), [Get Columns](../../data-modeling-and-schema/columns/overview.md). |
+| **Dependency chain** | [Get Workspace List](../../workspace-management/workspace-operations/overview.md) → `<workspace-id>` → Import Data into a New Table (Synchronous) → `data.viewId` → [Import Data into an Existing Table (Synchronous)](import-data-existing-table.md), [Row APIs](../row-operations/overview.md), [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md). |
 
 # Error Codes
 

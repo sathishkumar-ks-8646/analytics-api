@@ -316,7 +316,7 @@ Code samples in cURL, C#, Go, Java, PHP, Python, Node.js, Ruby, Deluge (Zoho scr
 | **`1005` also means "expired"** | A `jobId` that was valid an hour ago returns `JOB NOT FOUND` once the summary has been discarded — the code does not distinguish "never existed" from "no longer retained". |
 | **Poll roughly every 10 seconds** | Frequent enough to be responsive, sparse enough to avoid needless load. Stop on `1003`, `1004`, or `1005`. |
 | **Callback delivers this same payload** | If `callbackUrl` was supplied, the body POSTed to it is exactly this `data` structure. |
-| **Dependency chain** | Any of the four import APIs above → `data.jobId` → Get Import Job Details → `jobInfo.viewId` → [Row APIs](../row-operations/overview.md), [Get Columns](../../data-modeling-and-schema/columns/overview.md). |
+| **Dependency chain** | Any of the four import APIs above → `data.jobId` → Get Import Job Details → `jobInfo.viewId` → [Row APIs](../row-operations/overview.md), [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md). |
 
 # Error Codes
 

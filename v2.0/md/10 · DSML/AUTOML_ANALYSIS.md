@@ -1066,7 +1066,7 @@ CONFIG={
 | 21000025 | `MAXENTROPY_MIN_ALGO_ERROR` — `maxEntropy` was combined with other algorithms. | Send `maxEntropy` on its own. |
 | 21000026 | `FEATURES_MIN_ERROR` — Fewer than 3 features supplied. | Send at least 3. |
 | 21000027 | `FEATURES_MAX_ERROR` — More than 20 features supplied. | Send at most 20. |
-| 21000028 | `FEATURE_MISSING_IN_TABLE_ERROR` — A feature name does not exist in the training table. | Verify names via [Get Columns](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/COLUMNS.md). |
+| 21000028 | `FEATURE_MISSING_IN_TABLE_ERROR` — A feature name does not exist in the training table. | Verify names via [Get Table Metadata](../04%20%C2%B7%20Data%20Modeling%20%26%20Schema/TABLE_AND_SCHEMA.md#2-get-table-metadata). |
 | 21000029 | `INVALID_DATATYPE_FOR_FEATURE` — A feature's data type is not usable by the chosen algorithm. | Choose a different column or algorithm. |
 | 21000030 | `TARGETCOL_MISSING_IN_TABLE_ERROR` — `targetColumn` does not exist in the training table. | Verify the column name. |
 | 21000031–21000035 | `INVALID_DATATYPE_HYPERPARAM_ERROR`, `HYPERPARAM_BTWN_ERROR`, `HYPERPARAM_MINVAL_ERROR`, `HYPERPARAM_MAXVAL_ERROR`, `HYPERPARAM_DROPLIST_ERROR` — A hyperparameter value is the wrong type, out of range, or not in its allowed list. | Correct the value named in the message. |

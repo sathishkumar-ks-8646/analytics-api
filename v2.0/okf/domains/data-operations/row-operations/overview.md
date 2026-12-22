@@ -128,7 +128,7 @@ Notes that matter in practice:
 - **Case-insensitive in, as-sent out.** Matching ignores case, but `addedColumns` echoes the casing you supplied rather than the table's, so it cannot be used to discover canonical column names.
 - **Date handling has a three-level precedence**: `columnDateFormat` for that column, then `dateFormat`, then the column's own configured format.
 - **It is the only Row API with no `criteria`**, and correspondingly the only one that cannot be constrained by a shared user's share filter.
-- **Dependency chain:** [Get View List](../../views-management/view-operations/get-views.md) → [Get Columns](../../data-modeling-and-schema/columns/overview.md) → Add Row.
+- **Dependency chain:** [Get View List](../../views-management/view-operations/get-views.md) → [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md) → Add Row.
 
 ## Update Row
 
@@ -137,7 +137,7 @@ Notes that matter in practice:
 - **The upsert inserts, it does not merge.** Only the columns present in `columns` are written; there is no partially-matched row to fill in the rest.
 - **`updatedRows: 0` is ambiguous on its own.** It means either "criteria matched nothing" or "a row was inserted instead" — distinguish them by the presence of `newRowAdded`.
 - **Shared users see silently reduced effects**, because their share filter criteria is ANDed with the criteria they send.
-- **Dependency chain:** [Get View List](../../views-management/view-operations/get-views.md) → [Get Columns](../../data-modeling-and-schema/columns/overview.md) → Update Row.
+- **Dependency chain:** [Get View List](../../views-management/view-operations/get-views.md) → [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md) → Update Row.
 
 ## Delete Row
 
@@ -147,7 +147,7 @@ Notes that matter in practice:
 - **It skips the stream-table check** that Add Row and Update Row perform, so [`101021`](../../../foundations/error-codes.md#error-101021) is the one precondition error that cannot occur here.
 - **Shared users cannot over-delete.** Even `deleteAllRows: true` is confined to their share filter criteria, so the same request removes different amounts of data depending on who calls it.
 - **The narrowest response in the family** — `deletedRows` and nothing else.
-- **Dependency chain:** [Get View List](../../views-management/view-operations/get-views.md) → [Get Columns](../../data-modeling-and-schema/columns/overview.md) → Delete Row.
+- **Dependency chain:** [Get View List](../../views-management/view-operations/get-views.md) → [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md) → Delete Row.
 
 ---
 

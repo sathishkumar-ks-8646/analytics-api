@@ -118,7 +118,7 @@ So a white-labelled deployment embeds views by calling the standard `analyticsap
 - **Its default view is incomplete on purpose.** Expired entries are filtered out unless `includeExpiredUrls: true` is sent, so a `[]` response does not mean nothing was ever issued. Always use the flag for a genuine audit.
 - **It returns decrypted `criteria`.** That makes the response materially more sensitive than the other reads in this family — a tenant-scoped filter can name the tenant. Restrict access and avoid logging.
 - **Expiry is raw milliseconds with no helper flag.** There is no `isExpired` boolean and no formatted date; compare `expiryTime` against the current time yourself.
-- **Columns come back as IDs while the request side takes names.** The asymmetry with [Get Embed URL](get-embed-url.md)'s `tableName`/`columnNames` shape means a read-modify-remint workflow must resolve IDs through [Get Columns](../../data-modeling-and-schema/columns/overview.md) first.
+- **Columns come back as IDs while the request side takes names.** The asymmetry with [Get Embed URL](get-embed-url.md)'s `tableName`/`columnNames` shape means a read-modify-remint workflow must resolve IDs through [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md) first.
 - **Higher role bar than Get Embed URL.** Minting is available to workspace owners and OEM-enabled users; listing and revoking are restricted to Account Admins and Organization Admins. An integration user that can create URLs may well be unable to enumerate them.
 - **Dependency chain:** [Get View List](../../views-management/view-operations/get-views.md) → `<view-id>` → Fetch All Embed URLs → `rsConfig` → [Delete Embed URL](delete-embed-url.md).
 

@@ -267,7 +267,7 @@ Code samples in cURL, C#, Go, Java, PHP, Python, Node.js, Ruby, Deluge (Zoho scr
 | **Lookup columns are validated** | A value that does not exist in the parent table fails the whole insert with `7515`. |
 | **Row-limit and plan checks apply** | The insert is checked against the organization's row allowance before it is written. |
 | **No `criteria`** | Insert has nothing to filter; the attribute is not accepted. |
-| **Dependency chain** | [Get View List](../../views-management/view-operations/get-views.md) → `<view-id>` → [Get Columns](../../data-modeling-and-schema/columns/overview.md) (to confirm column names) → Add Row. |
+| **Dependency chain** | [Get View List](../../views-management/view-operations/get-views.md) → `<view-id>` → [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md) (to confirm column names) → Add Row. |
 
 # Error Codes
 
@@ -285,7 +285,7 @@ Every failure returns HTTP 4xx/5xx with the JSON error envelope; `data.errorCode
 | [7405](../../../foundations/error-codes.md#error-7405) | 400 | `DML_NOT_ALLOWED` — Row modification is not allowed for this table. | Use a table that permits DML. |
 | [7512](../../../foundations/error-codes.md#error-7512) | 400 | `INVALID_DATE_FORMAT` — A pattern in `dateFormat` / `columnDateFormat` could not be parsed. | Supply a valid date pattern such as `dd-MMM-yyyy`. |
 | [7515](../../../foundations/error-codes.md#error-7515) | 400 | `UNKNOWN_LOOKUP_VALUE` — A value for a lookup column does not exist in the parent table. | Add the value to the parent table first, or send an existing one. |
-| [8016](../../../foundations/error-codes.md#error-8016) | 400 | `API_NO_COLUMN_PRESENT` — None of the supplied column names matched a column in the table. | Check the names via [Get Columns](../../data-modeling-and-schema/columns/overview.md). |
+| [8016](../../../foundations/error-codes.md#error-8016) | 400 | `API_NO_COLUMN_PRESENT` — None of the supplied column names matched a column in the table. | Check the names via [Get Table Metadata](../../data-modeling-and-schema/table-and-schema/get-table-metadata.md). |
 | [8504](../../../foundations/error-codes.md#error-8504) | 400 | `LESS_THAN_MIN_OCCURANCE` — `CONFIG` was not sent, or `columns` is missing. | Send a CONFIG object containing `columns`. |
 | [8535](../../../foundations/error-codes.md#error-8535) | 401 | `INVALID_OAUTHTOKEN` — Invalid or expired OAuth token. | Provide a valid token with scope `ZohoAnalytics.data.create`. |
 | [101021](../../../foundations/error-codes.md#error-101021) | 400 | `NOT_A_STREAM_TABLE` — Row operations are not supported on a stream table. | Target a non-stream table. |
