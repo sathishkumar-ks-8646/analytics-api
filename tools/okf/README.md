@@ -1,13 +1,13 @@
 # okf - Open Knowledge Format bundle tooling
 
-Generates and validates the OKF v0.2 bundle of one API version from that version's source
+Generates and validates the OKF v0.3 bundle of one API version from that version's source
 documents. The bundle lives at `<repo>/<VERSION>/okf/` and is committed; it is deleted and rebuilt on
 every run, so every rebuild appears as a reviewable diff.
 
 | Script | Reads | Writes | Purpose |
 |---|---|---|---|
 | `build_okf.py [--version vN.N]` | `<VERSION>/md/`, `<VERSION>/zenesis-oas/` (+ `common/`), `<VERSION>/zenesis-oas-samples/`, `<VERSION>/manifest.json`, `handwritten/<VERSION>/` | `<VERSION>/okf/` (deleted and recreated) | Generates the bundle. Prints `endpoints=… groups=… errors=… sdk=…` on success and `WARN` lines when markdown and OpenAPI disagree. `OKF_BUNDLE_VERSION=x.y.z` sets the bundle's content version; otherwise the version already in `okf/manifest.json` is kept. |
-| `validate_okf.py <dir>` | the bundle directory | nothing | OKF v0.2 conformance, YAML frontmatter, reserved files, `resource` provenance, links and anchors, empty permission cells. Must end with `errors=0 warnings=0 broken_links=0`. The public repository runs the same script as `tools/validate.py`. |
+| `validate_okf.py <dir>` | the bundle directory | nothing | OKF v0.3 conformance, YAML frontmatter, reserved files, `resource` provenance, links and anchors, empty permission cells. Must end with `errors=0 warnings=0 broken_links=0`. The public repository runs the same script as `tools/validate.py`. |
 
 ```bash
 python3 tools/okf/build_okf.py --version v2.0

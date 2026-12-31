@@ -1,11 +1,11 @@
 ---
 name: analytics-okf
-description: Build, validate, extend and publish the Open Knowledge Format v0.2 bundle in <VERSION>/okf/ of the analytics-api repository - the AI-agent-facing knowledge base generated from <VERSION>/md/, <VERSION>/zenesis-oas/, <VERSION>/zenesis-oas-samples/ and the hand-written concepts in tools/okf/handwritten/. Use when rebuilding or validating the bundle, when the build prints WARN "no OAS operation for markdown endpoint" / "OAS operation without markdown section" / "unresolved links", when a foundation, workflow playbook, error code, identifier or permission row needs changing, or when stamping a bundle version for release.
+description: Build, validate, extend and publish the Open Knowledge Format v0.3 bundle in <VERSION>/okf/ of the analytics-api repository - the AI-agent-facing knowledge base generated from <VERSION>/md/, <VERSION>/zenesis-oas/, <VERSION>/zenesis-oas-samples/ and the hand-written concepts in tools/okf/handwritten/. Use when rebuilding or validating the bundle, when the build prints WARN "no OAS operation for markdown endpoint" / "OAS operation without markdown section" / "unresolved links", when a foundation, workflow playbook, error code, identifier or permission row needs changing, or when stamping a bundle version for release.
 ---
 
 # Build the OKF bundle from the markdown, the specs and the samples
 
-`<VERSION>/okf/` is an **Open Knowledge Format v0.2 bundle**: the whole API as linked Markdown
+`<VERSION>/okf/` is an **Open Knowledge Format v0.3 bundle**: the whole API as linked Markdown
 concepts with YAML frontmatter, built for AI agents. It is published to `zoho/analytics-okf` and
 pointed at by `llms.txt`.
 
@@ -38,7 +38,7 @@ points nowhere.
 
 ```
 <V>/okf/
-├── index.md                    root listing (carries okf_version: "0.2")
+├── index.md                    root listing (carries okf_version: "0.3")
 ├── log.md                      update log
 ├── manifest.json               name, version, okf_version, counts, entry points
 ├── llms.txt                    AI entry point; links built against publish.okf.raw_base

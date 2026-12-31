@@ -33,7 +33,7 @@ the pre-existing breakage.
 | 1 | OpenAPI 3.1 + `x-zenesis-*` specifications, one per domain | `<V>/zenesis-oas/` | **authored** from `md/` | `analytics-zenesis-oas` |
 | 2 | SDK snippets per path+method, nine languages | `<V>/zenesis-oas-samples/` | **authored** from `md/` | `analytics-oas-samples` |
 | 3 | Vendor-neutral OpenAPI 3.1 (published to `zoho/analytics-oas`) | `<V>/oas/` | **built** by a converter | `analytics-oas` |
-| 4 | Open Knowledge Format v0.2 bundle (published to `zoho/analytics-okf`) | `<V>/okf/` | **built** by a generator | `analytics-okf` |
+| 4 | Open Knowledge Format v0.3 bundle (published to `zoho/analytics-okf`) | `<V>/okf/` | **built** by a generator | `analytics-okf` |
 | 5 | Postman collection + environment | `<V>/postman/` | **built** by a generator | `analytics-postman` |
 
 **Authored vs built is the distinction that matters.** 1 and 2 have no deriving script: you read the

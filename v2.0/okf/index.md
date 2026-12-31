@@ -1,5 +1,5 @@
 ---
-okf_version: "0.2"
+okf_version: "0.3"
 ---
 
 # Zoho Analytics REST API v2 - Open Knowledge Format bundle

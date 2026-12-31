@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-OKF v0.2 conformance and hygiene checks for a bundle directory.
+OKF v0.3 conformance and hygiene checks for a bundle directory.
 
 Checks that every non-reserved markdown file has parseable frontmatter with a non-empty `type`,
 that reserved files (index.md, log.md) follow their structure, that no `resource` points outside
@@ -56,8 +56,8 @@ def find_bundle():
 
 OUT = find_bundle()
 RESERVED = ('index.md', 'log.md')
-# OKF v0.2 §7: an actor is `<producer>/<version>`, `human:<id>` or `process:<id>`.
-ACTOR_RE = re.compile(r'^(?:human:[\w.-]+|process:[\w.-]+|[\w.-]+/[\w.-]+)$')
+# OKF v0.3 §7: an actor is `<producer>/<version>` or `<scheme>:<id>` (human:, team:, process:, others).
+ACTOR_RE = re.compile(r'^(?:[a-z][\w.+-]*:[\w.-]+|[\w.-]+/[\w.-]+)$')
 
 def parse_frontmatter(text):
     m = re.match(r'^---\n(.*?)\n---\n', text, re.S)
@@ -145,14 +145,14 @@ for dirpath, dirnames, filenames in os.walk(OUT):
                 errors.append(f'{relp}: API Endpoint has empty api.permission_required')
         if re.search(r'(?m)^\|\s*Permission required\s*\|\s*See group overview', body):
             errors.append(f'{relp}: "Permission required" row is an unresolved placeholder')
-        # OKF v0.2 SS5.2: `by` is REQUIRED inside `generated`, and SS7 fixes the actor spelling.
+        # OKF v0.3 SS5.2: `by` is REQUIRED inside `generated`, and SS7 fixes the actor spelling.
         # Trust tiers (SS5.3) are derived from the actor prefix, so an actorless `generated`
         # block leaves a consumer unable to tell a machine build from a hand-authored document.
         gen = re.search(r'(?m)^generated:\n((?:[ \t]+.*\n?)*)', fm)
         if gen:
             by = re.search(r'(?m)^\s+by:[ \t]*"?([^"\n]*?)"?\s*$', gen.group(1))
             if not by or not by.group(1):
-                errors.append(f'{relp}: generated.by is required (OKF v0.2 §5.2)')
+                errors.append(f'{relp}: generated.by is required (OKF v0.3 §5.2)')
             elif not ACTOR_RE.match(by.group(1)):
                 errors.append(f'{relp}: generated.by is not an OKF §7 actor '
                               f'(<producer>/<version>, human:<id> or process:<id>): {by.group(1)}')

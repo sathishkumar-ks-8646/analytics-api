@@ -58,7 +58,7 @@ but does not independently check.
 | Invariant | Enforced by |
 |---|---|
 | every non-reserved `.md` has frontmatter with a non-empty `type` | validator |
-| `index.md` and `log.md` carry no frontmatter, except the root `index.md` (`okf_version: "0.2"`) | validator |
+| `index.md` and `log.md` carry no frontmatter, except the root `index.md` (`okf_version: "0.3"`) | validator |
 | no `{{` placeholder survives into the built bundle | validator |
 | no `generated.by` in any frontmatter | validator + `frontmatter()` |
 | every `resource:` is an `http(s)` URL or a bundle path that exists | validator |

@@ -16,7 +16,7 @@ status: stable
 
 # Summary
 
-This bundle follows the Open Knowledge Format (OKF) v0.2: a directory tree of markdown files, each with YAML frontmatter that starts with a `type`. Reserved files `index.md` (directory listing) and `log.md` (history) carry no frontmatter except `okf_version` at the root. Links in document bodies are relative to the document that contains them, so they resolve on GitHub, in a clone and under any raw-file base. Paths that start with `/` appear only in frontmatter (`resource`, `sources[].resource`, `api.openapi.file`, `api.sdk_examples`) and are relative to the bundle root. The bundle is generated from the source documents of this API version in the `analytics-api` repository (`<version>/md`, `<version>/zenesis-oas`, `<version>/zenesis-oas-samples`) by `tools/okf/build_okf.py`; regenerate it instead of editing generated files by hand.
+This bundle follows the Open Knowledge Format (OKF) v0.3: a directory tree of markdown files, each with YAML frontmatter that starts with a `type`. Reserved files `index.md` (directory listing) and `log.md` (history) carry no frontmatter except `okf_version` at the root. Links in document bodies are relative to the document that contains them, so they resolve on GitHub, in a clone and under any raw-file base. Paths that start with `/` appear only in frontmatter (`resource`, `sources[].resource`, `api.openapi.file`, `api.sdk_examples`) and are relative to the bundle root. The bundle is generated from the source documents of this API version in the `analytics-api` repository (`<version>/md`, `<version>/zenesis-oas`, `<version>/zenesis-oas-samples`) by `tools/okf/build_okf.py`; regenerate it instead of editing generated files by hand.
 
 # Directory Layout
 

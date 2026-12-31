@@ -1,8 +1,8 @@
 # 02 - Bundle structure and content placement
 
-The bundle root is `<VERSION>/okf/`. It is an OKF v0.2 bundle: every non-reserved `.md`
+The bundle root is `<VERSION>/okf/`. It is an OKF v0.3 bundle: every non-reserved `.md`
 file has YAML frontmatter that starts with `type`; `index.md` and `log.md` are reserved listing files
-(the root `index.md` carries `okf_version: "0.2"`); links beginning with `/` are bundle-relative.
+(the root `index.md` carries `okf_version: "0.3"`); links beginning with `/` are bundle-relative.
 
 ```
 bundle/

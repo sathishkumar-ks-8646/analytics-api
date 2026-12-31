@@ -8,7 +8,7 @@ order the artefacts depend on each other, and stop at the first stage that fails
               make -C tools/zenesis-oas to-analytics VERSION=<V>             <V>/zenesis-oas -> <V>/oas (domain files)
               make -C tools/zenesis-oas compare VERSION=<V>                  the two sides agree
     okf       python3 tools/okf/build_okf.py --version <V>                   <V>/okf regenerated
-              python3 tools/okf/validate_okf.py <V>/okf                      OKF v0.2 conformance, every link resolves
+              python3 tools/okf/validate_okf.py <V>/okf                      OKF v0.3 conformance, every link resolves
     postman   python3 tools/postman/build_postman.py --version <V>           <V>/postman regenerated
     status    git status --short <V>                                         what changed, for review
 

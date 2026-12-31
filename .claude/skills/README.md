@@ -9,7 +9,7 @@ reference in `<VERSION>/md/`**. The markdown is the source of truth; nothing els
 | [`analytics-zenesis-oas`](analytics-zenesis-oas/SKILL.md) | OpenAPI 3.1 + `x-zenesis-*` specifications | `<V>/zenesis-oas/` | authored by an agent from `md/` |
 | [`analytics-oas-samples`](analytics-oas-samples/SKILL.md) | SDK snippets in 9 languages | `<V>/zenesis-oas-samples/` | authored by an agent from `md/` |
 | [`analytics-oas`](analytics-oas/SKILL.md) | vendor-neutral OpenAPI 3.1 | `<V>/oas/` | `make -C tools/zenesis-oas to-analytics` |
-| [`analytics-okf`](analytics-okf/SKILL.md) | Open Knowledge Format v0.2 bundle | `<V>/okf/` | `tools/okf/build_okf.py` |
+| [`analytics-okf`](analytics-okf/SKILL.md) | Open Knowledge Format v0.3 bundle | `<V>/okf/` | `tools/okf/build_okf.py` |
 | [`analytics-postman`](analytics-postman/SKILL.md) | Postman collection + environment | `<V>/postman/` | `tools/postman/build_postman.py` |
 
 **Start at [`analytics-api-generate`](analytics-api-generate/SKILL.md)** unless you already know

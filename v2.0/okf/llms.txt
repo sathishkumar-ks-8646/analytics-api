@@ -1,6 +1,6 @@
 # Zoho Analytics REST API v2 - OKF bundle
 
-> Open Knowledge Format (OKF v0.2) bundle for the Zoho Analytics REST API v2: 205 endpoints across 10 domains, with the conventions, OAuth scopes, roles, identifiers and 385 error codes they share. Base URL https://analyticsapi.zoho.com, path prefix /restapi/v2, OAuth 2.0 with the Zoho-oauthtoken scheme, structured input in a single JSON parameter named CONFIG.
+> Open Knowledge Format (OKF v0.3) bundle for the Zoho Analytics REST API v2: 205 endpoints across 10 domains, with the conventions, OAuth scopes, roles, identifiers and 385 error codes they share. Base URL https://analyticsapi.zoho.com, path prefix /restapi/v2, OAuth 2.0 with the Zoho-oauthtoken scheme, structured input in a single JSON parameter named CONFIG.
 
 Read overview.md first, then how-to-use-this-bundle.md for the frontmatter contract and navigation rules. Links inside the bundle are relative to the document that contains them; resolve them against that document's URL under https://raw.githubusercontent.com/zoho/analytics-okf/main/v2.0. Paths beginning with a slash appear only in frontmatter (resource, sources, api.openapi.file) and are relative to the bundle root, which is https://raw.githubusercontent.com/zoho/analytics-okf/main/v2.0. This bundle covers API version v2 (v2.0); the repository manifest at https://raw.githubusercontent.com/sathishkumar-ks-8646/analytics-api/main/manifest.json names every available version and the artefacts built for each.
 

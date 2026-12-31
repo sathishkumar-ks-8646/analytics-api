@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_okf.py - Generates the Zoho Analytics REST API Open Knowledge Format (OKF v0.2) bundle
+build_okf.py - Generates the Zoho Analytics REST API Open Knowledge Format (OKF v0.3) bundle
 for one API version of this repository.
 
 Inputs  (<repo>/<VERSION>/, the authored source documents of that API version):
@@ -71,11 +71,11 @@ OKF_RAW_BASE = (os.environ.get('OKF_RAW_BASE')
 BUILDER   = 'claude-fable-5.1/okf-builder-1.0'
 NOW       = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
 BASE_URL  = 'https://analyticsapi.zoho.com'
-# OKF v0.2 §5.2 requires `by` inside `generated`; §7 fixes its spelling. Trust tiers (§5.3)
+# OKF v0.3 §5.2 requires `by` inside `generated`; §7 fixes its spelling. Trust tiers (§5.3)
 # are derived from this prefix, so an actorless generated block is not merely incomplete.
 ACTOR     = 'process:build_okf'
 MISSING_PERMISSION = []
-OKF_VERSION    = '0.2'
+OKF_VERSION    = '0.3'
 
 
 def _default_bundle_version():
@@ -231,7 +231,7 @@ def yaml_dump(obj, indent=0):
     return '\n'.join(out)
 
 def ensure_generated_by(txt):
-    """Add `by:` to a frontmatter `generated:` block that lacks it (OKF v0.2 §5.2).
+    """Add `by:` to a frontmatter `generated:` block that lacks it (OKF v0.3 §5.2).
 
     Hand-written concepts are copied verbatim, so they never pass through frontmatter().
     A `generated` block with no actor leaves consumers unable to derive a trust tier (§5.3).
@@ -1483,7 +1483,7 @@ def write_root_index():
         if not os.path.exists(os.path.join(OUT, p.lstrip('/'))): return f'* [{p}]({p.lstrip(chr(47))}) - (pending)'
         m = read_meta(os.path.join(OUT, p.lstrip('/')))
         return f"* [{m.get('title', p)}]({p.lstrip('/')}) - {m.get('description', '')}"
-    L = ['---', 'okf_version: "0.2"', '---', '', '# Zoho Analytics REST API v2 - Open Knowledge Format bundle', '',
+    L = ['---', f'okf_version: "{OKF_VERSION}"', '---', '', '# Zoho Analytics REST API v2 - Open Knowledge Format bundle', '',
          'Knowledge bundle covering every public Zoho Analytics REST API v2 endpoint, the conventions shared by all of them, and their error codes, scopes and permissions. Start with the overview, then the foundations, then the domain you need.', '',
          '# Start Here', '', entry('/overview.md'), entry('/endpoint-catalog.md'), entry('/how-to-use-this-bundle.md'), '',
          '# Foundations (shared by every endpoint)', '']

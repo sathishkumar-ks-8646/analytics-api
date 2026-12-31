@@ -8,7 +8,7 @@ a rule the generator or sources rely on but that isn't independently checked.
 | Invariant | Enforced by |
 |---|---|
 | Every non-reserved `.md` in the bundle has YAML frontmatter with a non-empty `type`. | validator |
-| `index.md` and `log.md` carry no frontmatter, except the bundle root `index.md`, which carries `okf_version: "0.2"`. | validator |
+| `index.md` and `log.md` carry no frontmatter, except the bundle root `index.md`, which carries `okf_version: "0.3"`. | validator |
 | No `{{` placeholder survives into the built bundle. | validator |
 | No `generated.by` key appears in any frontmatter. | validator + `frontmatter()` in the builder |
 | Every `resource:` value is either an `http(s)` URL or a bundle-relative path that exists. | validator |
@@ -55,7 +55,7 @@ Two version numbers exist and mean different things — don't conflate them:
 
 | Name | What it is | Where it lives | How it changes |
 |---|---|---|---|
-| `OKF_VERSION` | The Open Knowledge Format spec version this bundle conforms to (currently `0.2`). | Root `index.md` frontmatter (`okf_version`) and `manifest.json`. | Only changes if the bundle adopts a newer OKF spec — not a routine release action. |
+| `OKF_VERSION` | The Open Knowledge Format spec version this bundle conforms to (currently `0.3`). | Root `index.md` frontmatter (`okf_version`) and `manifest.json`. | Only changes if the bundle adopts a newer OKF spec — not a routine release action. |
 | `BUNDLE_VERSION` | The content version of this specific bundle (API docs, endpoints, etc.). | Read from the `OKF_BUNDLE_VERSION` environment variable, else the version already in `<VERSION>/okf/manifest.json`, else `1.0.0`. Also written into `manifest.json` by `bundle_manifest()`. | Set per release via `OKF_BUNDLE_VERSION=x.y.z python3 tools/okf/build_okf.py` (or `pipeline.py --bundle-version x.y.z`). Without it the builder keeps the version already in `<VERSION>/okf/manifest.json`. |
 
 No semantic-versioning policy is defined in the tooling itself — decide the bump according to your
